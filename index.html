@@ -1,0 +1,1688 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#082E24" />
+  <title>رفيق الحافظ – الإصدار الثالث</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23082E24'/%3E%3Crect x='28' y='28' width='456' height='456' rx='76' fill='none' stroke='%23D4AF37' stroke-width='14'/%3E%3Ctext x='256' y='265' text-anchor='middle' font-size='150' fill='%23D4AF37'%3E%EF%B7%BD%3C/text%3E%3Ctext x='256' y='390' text-anchor='middle' font-size='56' font-weight='bold' fill='%23FAF8F2'%3E%D8%B1%D9%81%D9%8A%D9%82 %D8%A7%D9%84%D8%AD%D8%A7%D9%81%D8%B8%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --g-dark: #082E24; --g-mid: #125643; --g-soft: #EBF5F1; --gold: #D4AF37; --gold-soft: #FBF6E6;
+      --ivory: #F4F7F5; --card: rgba(255, 255, 255, 0.94); --text: #162420;
+      --muted: #5B6E68; --border: #DCE5E1; --danger: #B91C1C; --radius: 14px;
+      --font-scale: 1;
+    }
+    body.dark {
+      --ivory: #081210; --card: rgba(18, 34, 30, 0.92); --text: #ECFDF5;
+      --muted: #93B0A7; --border: #233E37; --g-soft: #132C25; --gold-soft: #2A2412;
+    }
+    body.theme-royal { --g-dark: #102542; --g-mid: #1D4375; --gold: #D4AF37; }
+    body.theme-sand { --g-dark: #3B2818; --g-mid: #614329; --gold: #D99B26; }
+    * { box-sizing: border-box; font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif; }
+    html { font-size: calc(15px * var(--font-scale)); }
+    body {
+      margin: 0; color: var(--text); direction: rtl; min-height: 100vh;
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(at 10% 10%, rgba(212, 175, 55, 0.12) 0px, transparent 45%),
+        radial-gradient(at 90% 15%, rgba(18, 86, 67, 0.14) 0px, transparent 50%),
+        radial-gradient(at 50% 95%, rgba(212, 175, 55, 0.09) 0px, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(18, 86, 67, 0.025) 0, rgba(18, 86, 67, 0.025) 1px, transparent 0, transparent 28px);
+      background-attachment: fixed;
+    }
+    body.dark {
+      background-image:
+        radial-gradient(at 15% 15%, rgba(212, 175, 55, 0.09) 0px, transparent 45%),
+        radial-gradient(at 85% 80%, rgba(18, 86, 67, 0.22) 0px, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.03) 0, rgba(212, 175, 55, 0.03) 1px, transparent 0, transparent 30px);
+    }
+    input, select, textarea, button { font-family: inherit; transition: all .18s ease; }
+    input, select, textarea {
+      width: 100%; padding: 10px 13px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card); color: var(--text); font-size: .93rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,.18); }
+    button { cursor: pointer; border: none; border-radius: 10px; padding: 9px 15px; font-size: .88rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    button:hover { transform: translateY(-1px); opacity: .95; }
+    button:active { transform: translateY(0); }
+    .btn-primary { background: linear-gradient(135deg, var(--g-dark), var(--g-mid)); color: #fff; box-shadow: 0 4px 12px rgba(8,46,36,.2); }
+    .btn-gold { background: linear-gradient(135deg, #DFBE52, var(--gold)); color: #082E24; box-shadow: 0 4px 12px rgba(212,175,55,.25); }
+    .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: #FEE2E2; color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: .78rem; border-radius: 8px; }
+
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 272px; background: linear-gradient(180deg, var(--g-dark) 0%, #051F18 100%);
+      color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+      flex-shrink: 0; position: sticky; top: 0; height: 100vh;
+      box-shadow: -4px 0 24px rgba(0,0,0,.15); border-left: 1px solid rgba(212,175,55,.25);
+    }
+    .sidebar-head { padding: 16px; border-bottom: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
+    .sidebar-head h1 { margin: 0; font-size: 1.12rem; color: var(--gold); letter-spacing: .2px; }
+    .app-logo-img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 1.5px solid var(--gold); background: #fff; flex-shrink: 0; }
+    .hero-cover-img { width: 100%; max-height: 185px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(212,175,55,.45); margin-bottom: 12px; display: block; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }
+    .gallery-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--g-soft); display: flex; flex-direction: column; }
+    .gallery-item img { width: 100%; height: 84px; object-fit: cover; display: block; }
+    .nav { padding: 10px; overflow-y: auto; flex: 1; }
+    .nav-btn {
+      width: 100%; text-align: right; justify-content: flex-start; background: transparent;
+      color: rgba(255,255,255,.88); padding: 9px 12px; border-radius: 10px; margin-bottom: 3px; font-size: .86rem; font-weight: 600;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,.09); }
+    .nav-btn.active { background: linear-gradient(135deg, #E5C158, var(--gold)); color: #082E24; font-weight: 800; box-shadow: 0 4px 12px rgba(212,175,55,.3); }
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: var(--card); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .content { padding: 20px; flex: 1; max-width: 1380px; width: 100%; margin: 0 auto; }
+    .card {
+      background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(8, 46, 36, 0.045);
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--g-dark), var(--g-mid));
+      color: #fff; border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+      border: 1px solid rgba(212,175,55,.45);
+      box-shadow: 0 10px 25px rgba(8,46,36,.18);
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .stat-card { display: flex; justify-content: space-between; align-items: center; cursor: pointer; position: relative; overflow: hidden; }
+    .stat-card::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 4px; background: var(--gold); }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 10px 24px rgba(8,46,36,.09); }
+    .stat-num { font-size: 1.65rem; font-weight: 800; color: var(--g-dark); margin: 4px 0; }
+    body.dark .stat-num { color: var(--gold); }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; }
+    .b-ok { background: #D1FAE5; color: #065F46; }
+    .b-warn { background: #FEF3C7; color: #92400E; }
+    .b-err { background: #FEE2E2; color: #991B1B; }
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: var(--g-dark); color: #fff; font-weight: 700; }
+    tr:hover td { background: rgba(212, 175, 55, 0.04); }
+    .table-wrap { overflow-x: auto; border-radius: 10px; }
+
+    .login-screen {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(18, 86, 67, 0.65), transparent 55%),
+        linear-gradient(135deg, #051F18 0%, #0B3B2E 50%, #07281F 100%);
+    }
+    .login-box {
+      max-width: 430px; width: 100%; margin: auto; background: rgba(255, 255, 255, 0.96);
+      color: #162420; border: 1.5px solid var(--gold); border-radius: 20px; padding: 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .credit { text-align: center; font-size: .76rem; opacity: .78; padding: 10px; font-weight: 600; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(5,20,16,.62); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
+    .modal { background: var(--card); border-radius: 16px; max-width: 780px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; border: 1.5px solid var(--gold); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+    .mobile-toggle { display: none; }
+    .alert { padding: 11px 15px; border-radius: 10px; margin-bottom: 14px; font-size: .88rem; font-weight: 600; }
+    .alert-ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+    .alert-err { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .row-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    @media (max-width: 920px) {
+      .sidebar { position: fixed; right: -280px; z-index: 90; transition: .28s ease; }
+      .sidebar.open { right: 0; }
+      .mobile-toggle { display: inline-flex; }
+    }
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      body { background: #fff !important; color: #000 !important; }
+      .no-print { display: none !important; }
+      .print-bw { filter: grayscale(100%); }
+      .card { border: none; padding: 0; box-shadow: none; }
+      th { background: #082E24 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .print-footer { display: block !important; text-align: center; font-size: 10px; color: #555; margin-top: 16px; border-top: 1px solid #ddd; padding-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div style="padding:40px;text-align:center;color:#082E24;font-weight:bold">جاري تشغيل منظومة رفيق الحافظ – الإصدار الثالث...</div>
+  </div>
+
+  <script>
+    (function setupPWA() {
+      try {
+        function makePngIcon(size) {
+          var cv = document.createElement('canvas');
+          cv.width = size; cv.height = size;
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#082E24';
+          ctx.fillRect(0, 0, size, size);
+          ctx.strokeStyle = '#D4AF37';
+          ctx.lineWidth = Math.max(4, size * 0.03);
+          ctx.strokeRect(size * 0.06, size * 0.06, size * 0.88, size * 0.88);
+          ctx.fillStyle = '#D4AF37';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.font = 'bold ' + Math.round(size * 0.24) + 'px sans-serif';
+          ctx.fillText('رفيق', size / 2, size * 0.42);
+          ctx.fillStyle = '#FAF8F2';
+          ctx.font = 'bold ' + Math.round(size * 0.17) + 'px sans-serif';
+          ctx.fillText('الحافظ', size / 2, size * 0.67);
+          return cv.toDataURL('image/png');
+        }
+        var manifest = {
+          name: 'رفيق الحافظ – الإصدار الثالث',
+          short_name: 'رفيق الحافظ',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          dir: 'rtl',
+          lang: 'ar',
+          background_color: '#F4F7F5',
+          theme_color: '#082E24',
+          icons: [
+            { src: makePngIcon(192), sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: makePngIcon(512), sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        var link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        document.head.appendChild(link);
+      } catch (e) {}
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+    })();
+
+    var deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (typeof render === 'function' && state && state.user) render();
+    });
+
+    window.onerror = function(msg, src, line) {
+      var el = document.getElementById('app');
+      if (el) el.innerHTML = '<div style="margin:20px;padding:16px;background:#FEE2E2;color:#991B1B;border-radius:10px;direction:rtl"><b>حدث خطأ تقني:</b> ' + msg + ' (السطر: ' + line + ')</div>';
+    };
+
+    var SURAHS_AR = [
+      '', 'الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس',
+      'هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه',
+      'الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم',
+      'لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر',
+      'فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق',
+      'الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة',
+      'الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج',
+      'نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس',
+      'التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد',
+      'الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات',
+      'القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر',
+      'المسد','الإخلاص','الفلق','الناس'
+    ];
+    var GRADES = [
+      'أول ابتدائي','ثاني ابتدائي','ثالث ابتدائي','رابع ابتدائي','خامس ابتدائي','سادس ابتدائي',
+      'أول متوسط','ثاني متوسط','ثالث متوسط','أول ثانوي','ثاني ثانوي','ثالث ثانوي',
+      'أول جامعي','ثاني جامعي','ثالث جامعي','رابع جامعي','خامس جامعي'
+    ];
+    var MODULES = [
+      ['centers','المراكز'],['managers','مديرو المراكز'],['halaqat','الحلقات'],['teachers','المعلمون'],
+      ['students','الطلاب'],['hifz','الحفظ والمراجعة'],['exams','الاختبارات'],['visits','الزيارات والتوجيه'],
+      ['attendance','الحضور والغياب'],['tasks','المهام والإنجازات'],['announcements','التعاميم والإعلانات'],
+      ['reports','التقارير والطباعة'],['users','إدارة الحسابات'],['permissions','إدارة الصلاحيات'],
+      ['archive','الأرشيف والمحذوفات'],['audit','سجل العمليات'],['backups','النسخ الاحتياطي'],
+      ['settings','إعدادات النظام'],['dev_tools','التطوير وإصلاح المشاكل']
+    ];
+    var ACTIONS = [
+      ['view','مشاهدة'],['create','إضافة'],['edit','تعديل'],['delete','حذف'],
+      ['permanent_delete','حذف نهائي'],['archive','أرشفة'],['restore','استعادة'],
+      ['print','طباعة'],['export','تصدير'],['manage_accounts','إدارة الحسابات'],
+      ['grant_permissions','منح الصلاحيات'],['suspend_users','إيقاف المستخدمين'],
+      ['system_admin','تحكم إداري كامل'],['maintenance','صيانة وإصلاح']
+    ];
+    var ALL_PERM_KEYS = [];
+    MODULES.forEach(function(m){ ACTIONS.forEach(function(a){ ALL_PERM_KEYS.push(m[0]+'.'+a[0]); }); });
+
+    var DB = null;
+    var hafsLists = null;
+    try { var cl = localStorage.getItem('rafiq_hafs_lists_v1'); if (cl) hafsLists = JSON.parse(cl); } catch (e) {}
+
+    var state = {
+      user: null, tab: 'dashboard', dark: false, mobileMenu: false, alert: null, modal: null,
+      search: '', filterCenter: '', filterStatus: '',
+      calc: { s1: 41, a1: 12, s2: 39, a2: 30 },
+      permTargetId: '', reportType: 'centers', reportCenter: '', printBW: false,
+      needsInitialSetup: false
+    };
+
+    var SESSION_KEY = 'rafiq_active_session_v3';
+    function persistSession(u) {
+      try {
+        if (u && u.id) {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: u.id, tab: state.tab || 'dashboard', dark: !!state.dark }));
+        } else {
+          localStorage.removeItem(SESSION_KEY);
+        }
+      } catch (e) {}
+    }
+    function readSavedSession() {
+      try {
+        var raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function compressImageFile(file, maxWidth, quality) {
+      return new Promise(function(resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          var img = new Image();
+          img.onload = function() {
+            var w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round(h * (maxWidth / w)); w = maxWidth; }
+            var cv = document.createElement('canvas');
+            cv.width = w; cv.height = h;
+            var ctx = cv.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(cv.toDataURL('image/jpeg', quality || 0.82));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function ensureQuranMeta() {
+      if (hafsLists) return true;
+      try {
+        var mod = await import('https://cdn.jsdelivr.net/npm/quran-meta@7.0.0/+esm');
+        var lists = mod.getListsOfRiwaya('Hafs');
+        hafsLists = { SurahList: Array.from(lists.SurahList), PageList: Array.from(lists.PageList) };
+        try { localStorage.setItem('rafiq_hafs_lists_v1', JSON.stringify(hafsLists)); } catch (e) {}
+        if (state.tab === 'calc' && state.user) render();
+        return true;
+      } catch (e) { return false; }
+    }
+
+    function getSurahAyahCount(s) { return (!hafsLists || s < 1 || s > 114) ? 0 : hafsLists.SurahList[s+1] - hafsLists.SurahList[s]; }
+    function ayahIdToSurahAyah(aid) {
+      for (var s = 1; s <= 114; s++) if (aid >= hafsLists.SurahList[s] && aid < hafsLists.SurahList[s+1]) return [s, aid - hafsLists.SurahList[s] + 1];
+      return [114, 6];
+    }
+    function findMushafPage(surah, ayah) {
+      var aid = hafsLists.SurahList[surah] + ayah - 1, lo = 1, hi = 604;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        if (aid >= hafsLists.PageList[mid] && aid < hafsLists.PageList[mid+1]) return mid;
+        if (aid < hafsLists.PageList[mid]) hi = mid - 1; else lo = mid + 1;
+      }
+      return 1;
+    }
+    function getPageBoundsText(p) {
+      var fs = ayahIdToSurahAyah(hafsLists.PageList[p]);
+      var ls = ayahIdToSurahAyah(hafsLists.PageList[p+1] - 1);
+      return 'صفحة ' + p + ': من ' + SURAHS_AR[fs[0]] + ' (' + fs[1] + ') إلى ' + SURAHS_AR[ls[0]] + ' (' + ls[1] + ')';
+    }
+    function calcReverseMushaf(s1, a1, s2, a2) {
+      if (!hafsLists) return { valid: false, error: 'جاري تحميل بيانات المصحف (604 صفحات) من الإنترنت لمرة واحدة فقط لتُحفظ محلياً دون تخمين.' };
+      if (s1 < 1 || s1 > 114 || s2 < 1 || s2 > 114) return { valid: false, error: 'رقم السورة بين 1 و 114' };
+      var m1 = getSurahAyahCount(s1), m2 = getSurahAyahCount(s2);
+      if (a1 < 1 || a1 > m1) return { valid: false, error: 'آية البداية غير صحيحة؛ سورة ' + SURAHS_AR[s1] + ' آياتها ' + m1 };
+      if (a2 < 1 || a2 > m2) return { valid: false, error: 'آية النهاية غير صحيحة؛ سورة ' + SURAHS_AR[s2] + ' آياتها ' + m2 };
+      if (s1 < s2 || (s1 === s2 && a1 < a2)) return { valid: false, error: 'النطاق غير صالح في الاتجاه العكسي: يجب البدء من موضع متأخر (نحو الناس) والانتهاء إلى أسبق (نحو الفاتحة).' };
+      var p1 = findMushafPage(s1, a1), p2 = findMushafPage(s2, a2);
+      return { valid: true, startPage: p1, endPage: p2, inclusivePages: p1 - p2 + 1, fullMiddlePages: Math.max(0, p1 - p2 - 1), startMeta: getPageBoundsText(p1), endMeta: getPageBoundsText(p2) };
+    }
+
+    function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2); }
+    function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+    function sha256Pure(ascii) {
+      function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+      var mp = Math.pow, mw = mp(2, 32), i, j, res = '', words = [], bl = ascii.length * 8;
+      var hash = [], k = [], pc = 0, ic = {};
+      for (var c = 2; pc < 64; c++) {
+        if (!ic[c]) { for (i = 0; i < 313; i += c) ic[i] = c; hash[pc] = (mp(c, .5) * mw) | 0; k[pc++] = (mp(c, 1/3) * mw) | 0; }
+      }
+      ascii += '\x80'; while (ascii.length % 64 - 56) ascii += '\x00';
+      for (i = 0; i < ascii.length; i++) { j = ascii.charCodeAt(i); if (j >> 8) return ''; words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+      words[words.length] = ((bl / mw) | 0); words[words.length] = bl;
+      for (j = 0; j < words.length;) {
+        var w = words.slice(j, j += 16), oh = hash; hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          var w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+          var t1 = hash[7] + (rr(e,6)^rr(e,11)^rr(e,25)) + ((e&hash[5])^((~e)&hash[6])) + k[i] +
+            (w[i] = (i<16) ? w[i] : (w[i-16] + (rr(w15,7)^rr(w15,18)^(w15>>>3)) + w[i-7] + (rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+          var t2 = (rr(a,2)^rr(a,13)^rr(a,22)) + ((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+          hash = [(t1 + t2) | 0].concat(hash); hash[4] = (hash[4] + t1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oh[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { var b = (hash[i] >> (j*8)) & 255; res += (b < 16 ? '0' : '') + b.toString(16); }
+      return res;
+    }
+
+    async function sha256(text) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          var buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+        }
+      } catch (e) {}
+      return sha256Pure(unescape(encodeURIComponent(text)));
+    }
+    async function hashPassword(pw, salt) { return sha256(salt + '::' + pw); }
+
+    async function syncCloudIfConfigured(direction) {
+      var cfg = DB && DB.cloudConfig;
+      if (!cfg || !cfg.enabled || !cfg.url || !cfg.anonKey) return { ok: false, msg: 'الربط السحابي غير مفعّل' };
+      var base = cfg.url.replace(/\/+$/, '') + '/rest/v1/' + (cfg.table || 'rafiq_state') + '?id=eq.' + encodeURIComponent(cfg.docId || 'main_v3');
+      var headers = { 'apikey': cfg.anonKey, 'Authorization': 'Bearer ' + cfg.anonKey, 'Content-Type': 'application/json' };
+      try {
+        if (direction === 'pull') {
+          var r = await fetch(base + '&select=payload', { headers: headers });
+          if (!r.ok) return { ok: false, msg: 'تعذر الجلب السحابي (' + r.status + ')' };
+          var rows = await r.json();
+          if (rows && rows[0] && rows[0].payload) {
+            var remote = rows[0].payload;
+            remote.cloudConfig = cfg;
+            DB = remote;
+            await saveDB(true);
+            return { ok: true, msg: 'تمت المزامنة السحابية بنجاح' };
+          }
+          return { ok: false, msg: 'لا يوجد سجل سحابي بعد' };
+        } else {
+          var payloadCopy = Object.assign({}, DB);
+          var up = await fetch(base, {
+            method: 'PATCH',
+            headers: Object.assign({}, headers, { 'Prefer': 'return=minimal' }),
+            body: JSON.stringify({ payload: payloadCopy, updated_at: new Date().toISOString() })
+          });
+          if (!up.ok) return { ok: false, msg: 'تعذر الرفع السحابي (' + up.status + ')' };
+          return { ok: true, msg: 'تم حفظ التحديثات سحابياً' };
+        }
+      } catch (err) {
+        return { ok: false, msg: 'تعذر الاتصال بالخادم السحابي' };
+      }
+    }
+
+    function loadStorage() {
+      return new Promise(function(resolve) {
+        try {
+          var req = indexedDB.open('rafiq_v3_db', 1);
+          req.onupgradeneeded = function() { req.result.createObjectStore('kv'); };
+          req.onsuccess = function() {
+            var tx = req.result.transaction('kv', 'readonly');
+            var g = tx.objectStore('kv').get('main_db');
+            g.onsuccess = function() { resolve(g.result || null); };
+            g.onerror = function() { resolve(null); };
+          };
+          req.onerror = function() {
+            try { var ls = localStorage.getItem('rafiq_v3_ls'); resolve(ls ? JSON.parse(ls) : null); } catch (e) { resolve(null); }
+          };
+        } catch (e) {
+          try { var ls = localStorage.getItem('rafiq_v3_ls'); resolve(ls ? JSON.parse(ls) : null); } catch (e2) { resolve(null); }
+        }
+      });
+    }
+
+    async function saveDB(skipCloud) {
+      try { localStorage.setItem('rafiq_v3_ls', JSON.stringify(DB)); } catch (e) {}
+      try {
+        var req = indexedDB.open('rafiq_v3_db', 1);
+        req.onupgradeneeded = function() { req.result.createObjectStore('kv'); };
+        req.onsuccess = function() { req.result.transaction('kv', 'readwrite').objectStore('kv').put(DB, 'main_db'); };
+      } catch (e) {}
+      if (!skipCloud && navigator.onLine && DB && DB.cloudConfig && DB.cloudConfig.enabled && DB.cloudConfig.autoSync) {
+        syncCloudIfConfigured('push').catch(function(){});
+      }
+    }
+
+    function defaultRolePerms(code) {
+      var p = {};
+      if (code === 'super_admin') { ALL_PERM_KEYS.forEach(function(k){ p[k]=true; }); return p; }
+      if (code === 'center_manager') {
+        ALL_PERM_KEYS.forEach(function(k){
+          if (k.indexOf('backups.')!==0 && k.indexOf('dev_tools.')!==0 && k!=='centers.create' && k!=='centers.delete' && k!=='centers.permanent_delete' && k!=='managers.permanent_delete' && k.indexOf('permissions.')!==0) p[k]=true;
+        });
+        return p;
+      }
+      if (code === 'deputy_manager') { ['halaqat','teachers','students','hifz','exams','attendance','tasks','announcements','reports'].forEach(function(m){ ['view','create','edit','print','export'].forEach(function(a){ p[m+'.'+a]=true; }); }); p['settings.view']=true; return p; }
+      if (code === 'supervisor') {
+        ['halaqat','teachers','students','hifz','exams','attendance','tasks','announcements'].forEach(function(m){ p[m+'.view']=true; });
+        ['visits','reports'].forEach(function(m){ ['view','create','edit','print','export'].forEach(function(a){ p[m+'.'+a]=true; }); });
+        p['settings.view']=true;
+        return p;
+      }
+      if (code === 'teacher') {
+        p['halaqat.view']=true; p['students.view']=true; p['tasks.view']=true; p['announcements.view']=true; p['settings.view']=true;
+        ['hifz','exams','attendance','reports'].forEach(function(m){ ['view','create','edit','print'].forEach(function(a){ p[m+'.'+a]=true; }); });
+        return p;
+      }
+      return p;
+    }
+
+    function getEmptyDBTemplate() {
+      return {
+        version: '3.5',
+        appSettings: {
+          orgName: 'منظومة رفيق الحافظ القرآنية',
+          themePalette: 'emerald',
+          fontScale: 1,
+          maintenanceMode: false,
+          maintenanceMsg: 'النظام تحت الصيانة والتطوير حالياً، يرجى المراجعة لاحقاً.',
+          headerLogo: '',
+          heroBannerImage: '',
+          galleryImages: []
+        },
+        cloudConfig: { enabled: false, autoSync: true, url: '', anonKey: '', table: 'rafiq_state', docId: 'main_v3' },
+        roles: [
+          { id: 'role_super_admin', code: 'super_admin', name: 'مدير المشروع العام', isSystem: true, defaultPerms: defaultRolePerms('super_admin') },
+          { id: 'role_center_mgr', code: 'center_manager', name: 'مدير المركز', isSystem: true, defaultPerms: defaultRolePerms('center_manager') },
+          { id: 'role_deputy', code: 'deputy_manager', name: 'نائب مدير المركز', isSystem: true, defaultPerms: defaultRolePerms('deputy_manager') },
+          { id: 'role_supervisor', code: 'supervisor', name: 'المشرف / الموجّه', isSystem: true, defaultPerms: defaultRolePerms('supervisor') },
+          { id: 'role_teacher', code: 'teacher', name: 'المعلم', isSystem: true, defaultPerms: defaultRolePerms('teacher') }
+        ],
+        users: [],
+        centers: [], halaqat: [], teachers: [], students: [], transfers: [],
+        memorization: [], exams: [], visits: [], attendance: [], tasks: [], achievements: [],
+        announcements: [], devTickets: [],
+        archive: [], auditLogs: [], notifications: [], backupLogs: []
+      };
+    }
+
+    async function initDB() {
+      var stored = await loadStorage();
+      var tpl = getEmptyDBTemplate();
+      if (!stored || !stored.users || stored.users.filter(function(u){ return !u.deletedAt; }).length === 0) {
+        DB = stored || tpl;
+        if (!DB.roles || DB.roles.length === 0) DB.roles = tpl.roles;
+        if (!DB.cloudConfig) DB.cloudConfig = tpl.cloudConfig;
+        if (!DB.appSettings) DB.appSettings = tpl.appSettings;
+        if (!DB.announcements) DB.announcements = [];
+        if (!DB.devTickets) DB.devTickets = [];
+        state.needsInitialSetup = true;
+      } else {
+        DB = stored;
+        if (!DB.tasks) DB.tasks = [];
+        if (!DB.achievements) DB.achievements = [];
+        if (!DB.announcements) DB.announcements = [];
+        if (!DB.devTickets) DB.devTickets = [];
+        if (!DB.cloudConfig) DB.cloudConfig = tpl.cloudConfig;
+        if (!DB.appSettings) DB.appSettings = tpl.appSettings;
+        if (!Array.isArray(DB.appSettings.galleryImages)) DB.appSettings.galleryImages = [];
+        state.needsInitialSetup = false;
+
+        var savedSess = readSavedSession();
+        if (savedSess && savedSess.userId) {
+          var foundUser = DB.users.find(function(u){ return u.id === savedSess.userId && !u.deletedAt && u.status === 'active'; });
+          if (foundUser) {
+            state.user = foundUser;
+            if (savedSess.tab) state.tab = savedSess.tab;
+            if (typeof savedSess.dark === 'boolean') state.dark = savedSess.dark;
+          }
+        }
+      }
+      applyAppearance();
+    }
+
+    function applyAppearance() {
+      if (!DB || !DB.appSettings) return;
+      var s = DB.appSettings;
+      document.body.classList.remove('theme-royal', 'theme-sand');
+      if (s.themePalette === 'royal') document.body.classList.add('theme-royal');
+      if (s.themePalette === 'sand') document.body.classList.add('theme-sand');
+      document.documentElement.style.setProperty('--font-scale', s.fontScale || 1);
+    }
+
+    function notifyUser(type, text) { state.alert = { type: type, text: text }; render(); }
+    function getRole(rid) { return DB.roles.find(function(r){ return r.id === rid; }) || { name: 'مستخدم' }; }
+    function getUserEffectivePerms(u) {
+      if (!u) return {};
+      if (u.isSuperAdmin) return defaultRolePerms('super_admin');
+      if (u.customPerms) return u.customPerms;
+      var r = getRole(u.roleId);
+      return r ? r.defaultPerms : {};
+    }
+    function can(mod, act) {
+      if (!state.user) return false;
+      if (state.user.isSuperAdmin) return true;
+      return Boolean(getUserEffectivePerms(state.user)[mod + '.' + act]);
+    }
+    function hasCenterAccess(cid) {
+      if (!state.user) return false;
+      if (state.user.isSuperAdmin) return true;
+      return state.user.centerIds.indexOf(cid) >= 0;
+    }
+    function hasHalqaAccess(hid, cid) {
+      if (!state.user) return false;
+      if (state.user.isSuperAdmin) return true;
+      if (!hasCenterAccess(cid)) return false;
+      if (state.user.halqaIds && state.user.halqaIds.length > 0) return state.user.halqaIds.indexOf(hid) >= 0;
+      var r = getRole(state.user.roleId);
+      if (r && r.code === 'teacher') {
+        var t = DB.teachers.find(function(x){ return x.userId === state.user.id && !x.deletedAt; });
+        var h = DB.halaqat.find(function(x){ return x.id === hid; });
+        return Boolean(t && h && h.teacherId === t.id);
+      }
+      return true;
+    }
+    function guard(mod, act, cid, hid) {
+      if (!can(mod, act)) { notifyUser('err', 'مرفوض: لا تملك صلاحية (' + mod + '.' + act + ')'); return false; }
+      if (cid && !hasCenterAccess(cid)) { notifyUser('err', 'مرفوض: خارج نطاق مراكزك'); return false; }
+      if (hid && !hasHalqaAccess(hid, cid)) { notifyUser('err', 'مرفوض: الحلقة خارج نطاقك'); return false; }
+      return true;
+    }
+    function visibleCenters() { return DB.centers.filter(function(c){ return !c.deletedAt && hasCenterAccess(c.id); }); }
+    function visibleHalaqat() { return DB.halaqat.filter(function(h){ return !h.deletedAt && hasHalqaAccess(h.id, h.centerId); }); }
+    function visibleTeachers() { return DB.teachers.filter(function(t){ return !t.deletedAt && hasCenterAccess(t.centerId); }); }
+    function visibleStudents() { return DB.students.filter(function(s){ return !s.deletedAt && hasCenterAccess(s.centerId) && (!s.halqaId || hasHalqaAccess(s.halqaId, s.centerId)); }); }
+    function addAudit(act, ent, eid, det) {
+      DB.auditLogs.unshift({ id: uid(), at: new Date().toISOString(), actorName: state.user ? state.user.username : 'system', actionType: act, entityType: ent, entityId: eid, details: det || '' });
+    }
+
+    var appEl = document.getElementById('app');
+
+    function renderLogin() {
+      var logoSrc = (DB && DB.appSettings && DB.appSettings.headerLogo) || '';
+      var logoHtml = logoSrc
+        ? '<img src="' + esc(logoSrc) + '" style="width:72px;height:72px;margin:0 auto 10px;border-radius:16px;object-fit:cover;border:1.5px solid var(--gold);display:block" />'
+        : '<div style="width:62px;height:62px;margin:0 auto 10px;border-radius:16px;background:var(--g-dark);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--gold)">﷽</div>';
+
+      if (state.needsInitialSetup) {
+        appEl.innerHTML =
+          '<div class="login-screen"><div></div><div class="login-box">' +
+          '<div style="text-align:center;margin-bottom:16px">' + logoHtml +
+          '<h2 style="margin:0;color:var(--g-dark)">التهيئة الآمنة – رفيق الحافظ</h2>' +
+          '<p style="margin:6px 0 0;font-size:13px;color:#5B6E68">أنشئ الآن حساب <b>مدير المشروع العام</b> الخاص بك (لا توجد أي كلمة مرور افتراضية في الكود).</p></div>' +
+          (state.alert ? '<div class="alert ' + (state.alert.type==='ok'?'alert-ok':'alert-err') + '">' + esc(state.alert.text) + '</div>' : '') +
+          '<form id="initAdminForm" style="display:grid;gap:10px">' +
+          '<div><label style="font-size:12px;font-weight:700">الاسم الكامل للمدير العام</label><input id="ia_name" required value="م. عبد الماجد حمود الشرعبي" /></div>' +
+          '<div><label style="font-size:12px;font-weight:700">اسم المستخدم السري للدخول *</label><input id="ia_user" required dir="ltr" autocomplete="off" placeholder="اختر اسم مستخدم خاص بك" /></div>' +
+          '<div><label style="font-size:12px;font-weight:700">كلمة المرور الخاصة (8+ أحرف) *</label><input id="ia_pass1" type="password" required dir="ltr" autocomplete="new-password" placeholder="••••••••" /></div>' +
+          '<div><label style="font-size:12px;font-weight:700">تأكيد كلمة المرور *</label><input id="ia_pass2" type="password" required dir="ltr" autocomplete="new-password" placeholder="••••••••" /></div>' +
+          '<button type="submit" class="btn-primary" style="padding:12px;font-size:15px">حفظ الحساب وتأمين المنظومة</button>' +
+          '</form>' +
+          '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #DCE5E1;text-align:center">' +
+          '<label style="cursor:pointer;font-size:12px;color:#125643;font-weight:700">أو استعادة بياناتك من ملف نسخة احتياطية (JSON) <input id="initRestoreFile" type="file" accept=".json" style="display:none" /></label>' +
+          '</div></div><div class="credit" style="color:#fff">تصميم م. عبد الماجد حمود الشرعبي | رقم التواصل: 782352422</div></div>';
+
+        var iaf = document.getElementById('initAdminForm');
+        if (iaf) iaf.onsubmit = async function(e) {
+          e.preventDefault();
+          var fn = document.getElementById('ia_name').value.trim();
+          var un = document.getElementById('ia_user').value.trim();
+          var p1 = document.getElementById('ia_pass1').value;
+          var p2 = document.getElementById('ia_pass2').value;
+          if (un.length < 3) return notifyUser('err', 'اسم المستخدم يجب أن يكون 3 أحرف على الأقل');
+          if (p1.length < 8) return notifyUser('err', 'كلمة المرور يجب أن لا تقل عن 8 أحرف');
+          if (p1 !== p2) return notifyUser('err', 'كلمتا المرور غير متطابقتين');
+          var salt = uid();
+          var passHash = await hashPassword(p1, salt);
+          var adminUser = {
+            id: 'user_super_' + uid(), username: un, fullName: fn, phone: '782352422',
+            roleId: 'role_super_admin', isSuperAdmin: true, status: 'active', salt: salt, passHash: passHash,
+            mustChangePassword: false, centerIds: [], halqaIds: [], customPerms: null,
+            lastLoginAt: new Date().toISOString(), failedAttempts: 0, deletedAt: null, createdAt: new Date().toISOString()
+          };
+          DB.users = [adminUser];
+          state.user = adminUser;
+          persistSession(adminUser);
+          state.needsInitialSetup = false;
+          state.alert = null;
+          addAudit('INITIAL_SUPER_ADMIN_CREATED', 'user', adminUser.id, un);
+          await saveDB(true);
+          notifyUser('ok', 'تم إنشاء حساب مدير المشروع العام وتأمينه بنجاح');
+        };
+
+        var irf = document.getElementById('initRestoreFile');
+        if (irf) irf.onchange = async function(e) {
+          var f = e.target.files[0]; if (!f) return;
+          try {
+            var env = JSON.parse(await f.text());
+            if ((await sha256(JSON.stringify(env.payload))) !== env.checksum) return notifyUser('err', 'ملف النسخة تالف!');
+            DB = env.payload;
+            state.needsInitialSetup = false;
+            await saveDB(true);
+            notifyUser('ok', 'تمت استعادة النسخة الاحتياطية؛ يمكنك الآن تسجيل الدخول ببياناتك');
+          } catch (err) {
+            notifyUser('err', 'تعذر قراءة ملف النسخة الاحتياطية');
+          }
+        };
+        return;
+      }
+
+      var mc = state.user && state.user.mustChangePassword;
+      appEl.innerHTML =
+        '<div class="login-screen"><div></div><div class="login-box">' +
+        '<div style="text-align:center;margin-bottom:18px">' + logoHtml +
+        '<h2 style="margin:0;color:var(--g-dark)">رفيق الحافظ – الإصدار الثالث</h2>' +
+        '<p style="margin:6px 0 0;font-size:13px;color:#5B6E68">' + (mc ? 'إلزامي عند أول دخول: تعيين كلمة مرور جديدة' : 'منظومة إدارة مراكز وحلقات تحفيظ القرآن الكريم') + '</p></div>' +
+        (state.alert ? '<div class="alert ' + (state.alert.type==='ok'?'alert-ok':'alert-err') + '">' + esc(state.alert.text) + '</div>' : '') +
+        (!mc ?
+          '<form id="loginForm" style="display:grid;gap:12px">' +
+          '<div><label style="font-size:13px;font-weight:700">اسم المستخدم</label><input id="l_user" required dir="ltr" autocomplete="username" placeholder="أدخل اسم المستخدم" /></div>' +
+          '<div><label style="font-size:13px;font-weight:700">كلمة المرور</label><input id="l_pass" type="password" required dir="ltr" autocomplete="current-password" placeholder="••••••••" /></div>' +
+          '<button type="submit" class="btn-primary" style="padding:12px;font-size:15px">تسجيل الدخول</button></form>'
+          :
+          '<form id="firstPwForm" style="display:grid;gap:12px">' +
+          '<div><label style="font-size:13px;font-weight:700">كلمة المرور الجديدة (8+ أحرف)</label><input id="np1" type="password" required dir="ltr" autocomplete="new-password" /></div>' +
+          '<div><label style="font-size:13px;font-weight:700">تأكيد كلمة المرور</label><input id="np2" type="password" required dir="ltr" autocomplete="new-password" /></div>' +
+          '<button type="submit" class="btn-gold" style="padding:12px;font-size:15px">حفظ والدخول للنظام</button></form>'
+        ) +
+        '</div><div class="credit" style="color:#fff">تصميم م. عبد الماجد حمود الشرعبي | رقم التواصل: 782352422</div></div>';
+
+      var lf = document.getElementById('loginForm');
+      if (lf) lf.onsubmit = async function(e) {
+        e.preventDefault();
+        var un = document.getElementById('l_user').value.trim(), pw = document.getElementById('l_pass').value;
+        var u = DB.users.find(function(x){ return x.username.toLowerCase() === un.toLowerCase() && !x.deletedAt; });
+        if (!u) return notifyUser('err', 'بيانات الدخول غير صحيحة');
+        if (u.status !== 'active') return notifyUser('err', 'الحساب موقوف أو مؤرشف');
+        if (DB.appSettings && DB.appSettings.maintenanceMode && !u.isSuperAdmin) {
+          return notifyUser('err', DB.appSettings.maintenanceMsg || 'النظام في وضع الصيانة حالياً لغير المدير العام');
+        }
+        var h = await hashPassword(pw, u.salt);
+        if (h !== u.passHash) { u.failedAttempts = (u.failedAttempts||0)+1; addAudit('LOGIN_FAILED','auth',u.id,u.username); await saveDB(true); return notifyUser('err', 'بيانات الدخول غير صحيحة'); }
+        u.failedAttempts = 0; u.lastLoginAt = new Date().toISOString();
+        state.user = u; persistSession(u); state.alert = null; addAudit('LOGIN_SUCCESS','auth',u.id,u.username); await saveDB(true); render();
+      };
+
+      var fp = document.getElementById('firstPwForm');
+      if (fp) fp.onsubmit = async function(e) {
+        e.preventDefault();
+        var p1 = document.getElementById('np1').value, p2 = document.getElementById('np2').value;
+        if (p1.length < 8) return notifyUser('err', 'كلمة المرور يجب أن لا تقل عن 8 أحرف');
+        if (p1 !== p2) return notifyUser('err', 'كلمتا المرور غير متطابقتين');
+        state.user.salt = uid(); state.user.passHash = await hashPassword(p1, state.user.salt);
+        state.user.mustChangePassword = false; persistSession(state.user); addAudit('PASSWORD_CHANGED','user',state.user.id,'تغيير كلمة المرور الأولية');
+        await saveDB(true); state.alert = null; render();
+      };
+    }
+
+    function renderDashboard() {
+      var ctrs = visibleCenters(), hls = visibleHalaqat(), tchs = visibleTeachers(), stus = visibleStudents();
+      var mems = DB.memorization.filter(function(m){ return hasCenterAccess(m.centerId); });
+      var exms = DB.exams.filter(function(x){ return hasCenterAccess(x.centerId); });
+      var openTasks = DB.tasks.filter(function(t){ return t.status !== 'completed' && (!t.centerId || hasCenterAccess(t.centerId)); }).length;
+      var anns = (DB.announcements || []).filter(function(a){ return !a.centerId || hasCenterAccess(a.centerId); }).slice(0, 3);
+      var heroImg = (DB.appSettings && DB.appSettings.heroBannerImage) || '';
+      var logoImg = (DB.appSettings && DB.appSettings.headerLogo) || '';
+
+      return '<div class="hero-banner">' +
+        (heroImg ? '<img src="' + esc(heroImg) + '" class="hero-cover-img" alt="صورة ترويسة المنظومة" />' : '') +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">' +
+        '<div style="display:flex;align-items:center;gap:12px">' +
+        (logoImg ? '<img src="' + esc(logoImg) + '" class="app-logo-img" style="width:54px;height:54px" />' : '') +
+        '<div><h2 style="margin:0;color:var(--gold)">أهلاً بك، ' + esc(state.user.fullName) + '</h2>' +
+        '<small style="opacity:.9">' + esc((DB.appSettings && DB.appSettings.orgName) || 'منظومة رفيق الحافظ') + ' • الصفة: ' + esc(getRole(state.user.roleId).name) + '</small></div></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        (can('students','create') ? '<button class="btn-gold btn-sm" data-nav="students">+ طالب</button>' : '') +
+        (can('hifz','create') ? '<button class="btn-gold btn-sm" data-nav="hifz">+ تسميع</button>' : '') +
+        '<button class="btn-outline btn-sm" data-nav="calc">🧮 حاسبة 604</button>' +
+        '<button class="btn-outline btn-sm" data-nav="settings">⚙️ الإعدادات</button>' +
+        '</div></div></div>' +
+        (anns.length ? '<div class="card" style="border-right:4px solid var(--gold)"><h4 style="margin:0 0 8px;color:var(--g-dark)">📢 أحدث التعاميم والإعلانات</h4>' +
+          anns.map(function(a){ return '<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px"><b>'+esc(a.title)+':</b> '+esc(a.body)+' <small style="color:var(--muted)">('+esc(a.date)+')</small></div>'; }).join('') + '</div>' : '') +
+        '<div class="grid-3">' +
+        '<div class="card stat-card" data-nav="centers"><div><small>المراكز</small><div class="stat-num">' + ctrs.length + '</div></div><span style="font-size:26px">🏛️</span></div>' +
+        '<div class="card stat-card" data-nav="halaqat"><div><small>الحلقات</small><div class="stat-num">' + hls.length + '</div></div><span style="font-size:26px">📖</span></div>' +
+        '<div class="card stat-card" data-nav="teachers"><div><small>المعلمون</small><div class="stat-num">' + tchs.length + '</div></div><span style="font-size:26px">👨‍🏫</span></div>' +
+        '<div class="card stat-card" data-nav="students"><div><small>الطلاب</small><div class="stat-num">' + stus.length + '</div></div><span style="font-size:26px">🎓</span></div>' +
+        '<div class="card stat-card" data-nav="hifz"><div><small>الحفظ / الاختبارات</small><div class="stat-num">' + mems.length + ' / ' + exms.length + '</div></div><span style="font-size:26px">⭐</span></div>' +
+        '<div class="card stat-card" data-nav="tasks"><div><small>المهام المفتوحة</small><div class="stat-num">' + openTasks + '</div></div><span style="font-size:26px">✅</span></div>' +
+        '</div>' +
+        '<div class="card"><h3 style="margin-top:0">أحدث العمليات في النظام</h3>' +
+        (DB.auditLogs.slice(0,8).map(function(a){ return '<div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><b>'+esc(a.actorName)+'</b> — '+esc(a.actionType)+' ('+esc(a.details)+')</div>'; }).join('') || '<p style="color:var(--muted)">لا توجد عمليات بعد</p>') +
+        '</div>';
+    }
+
+    function renderEntities(kind) {
+      var titles = { centers:'إدارة المراكز القرآنية', halaqat:'إدارة الحلقات القرآنية', teachers:'إدارة المعلمين', students:'إدارة الطلاب' };
+      var ctrs = visibleCenters(), hls = visibleHalaqat(), tchs = visibleTeachers();
+      var list = kind==='centers'?ctrs:kind==='halaqat'?hls:kind==='teachers'?tchs:visibleStudents();
+      var q = state.search.trim().toLowerCase();
+      list = list.filter(function(x){
+        var txt = (x.name || x.fullName || x.code || '').toLowerCase();
+        var okQ = !q || txt.indexOf(q) >= 0;
+        var okC = !state.filterCenter || (kind==='centers' ? x.id===state.filterCenter : x.centerId===state.filterCenter);
+        var okS = !state.filterStatus || x.status===state.filterStatus;
+        return okQ && okC && okS;
+      });
+      return '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">' +
+        '<h2 style="margin:0;color:var(--g-dark)">' + titles[kind] + '</h2>' +
+        (can(kind,'create') ? '<button class="btn-primary" id="btnAddEntity">+ إضافة جديد</button>' : '') + '</div>' +
+        '<div class="card grid-3">' +
+        '<input id="fSearch" placeholder="بحث بالاسم أو الرمز..." value="' + esc(state.search) + '" />' +
+        '<select id="fCenter"><option value="">كل المراكز</option>' + ctrs.map(function(c){ return '<option value="'+c.id+'" '+(state.filterCenter===c.id?'selected':'')+'>'+esc(c.name)+'</option>'; }).join('') + '</select>' +
+        '<select id="fStatus"><option value="">كل الحالات</option><option value="active">نشط</option><option value="suspended">موقوف</option><option value="archived">مؤرشف</option><option value="continuing">مستمر</option><option value="graduated">متخرج</option></select></div>' +
+        '<div class="card table-wrap"><table><thead><tr><th>الاسم</th><th>البيانات</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>' +
+        (list.map(function(r){
+          var det = kind==='centers' ? (esc(r.code)+' • '+esc(r.location||'-')+' • المدير: '+esc(r.managerName||'غير معيّن')) :
+                    kind==='halaqat' ? (esc((ctrs.find(function(c){return c.id===r.centerId;})||{}).name||'')+' • '+esc(r.time||'-')) :
+                    kind==='teachers' ? (esc((ctrs.find(function(c){return c.id===r.centerId;})||{}).name||'')+' • '+esc(r.phone||'-')) :
+                    (esc(r.grade)+' • '+esc((hls.find(function(h){return h.id===r.halqaId;})||{}).name||'بدون حلقة'));
+          return '<tr><td><button class="btn-outline btn-sm open-profile" data-kind="'+kind+'" data-id="'+r.id+'">'+esc(r.name||r.fullName)+'</button></td>' +
+            '<td style="font-size:12px;color:var(--muted)">'+det+'</td>' +
+            '<td><span class="badge '+(r.status==='active'||r.status==='continuing'?'b-ok':'b-warn')+'">'+esc(r.status)+'</span></td>' +
+            '<td class="row-actions">' +
+            (can(kind,'edit') ? '<button class="btn-outline btn-sm edit-ent" data-kind="'+kind+'" data-id="'+r.id+'">تعديل</button>' : '') +
+            (kind!=='centers'&&can(kind,'edit') ? '<button class="btn-outline btn-sm trans-ent" data-kind="'+kind+'" data-id="'+r.id+'">نقل</button>' : '') +
+            (can(kind,'edit') ? '<button class="btn-outline btn-sm toggle-ent" data-kind="'+kind+'" data-id="'+r.id+'">'+(r.status==='suspended'?'تفعيل':'إيقاف')+'</button>' : '') +
+            (can(kind,'archive') ? '<button class="btn-outline btn-sm arch-ent" data-kind="'+kind+'" data-id="'+r.id+'">أرشفة</button>' : '') +
+            (can(kind,'delete') ? '<button class="btn-danger btn-sm del-ent" data-kind="'+kind+'" data-id="'+r.id+'">حذف</button>' : '') +
+            '</td></tr>';
+        }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد سجلات</td></tr>') +
+        '</tbody></table></div>';
+    }
+
+    function renderManagers() {
+      var mgrRole = DB.roles.find(function(r){ return r.code === 'center_manager'; });
+      var mgrs = DB.users.filter(function(u){ return !u.deletedAt && u.roleId === (mgrRole && mgrRole.id); });
+      var ctrs = DB.centers.filter(function(c){ return !c.deletedAt; });
+      return '<h2 style="margin-top:0;color:var(--g-dark)">إدارة مديري المراكز</h2>' +
+        (can('managers','create') || can('users','manage_accounts') ?
+          '<form id="mgrAddForm" class="card grid-3">' +
+          '<input id="m_name" required placeholder="اسم مدير المركز *" />' +
+          '<input id="m_user" required dir="ltr" placeholder="اسم المستخدم *" />' +
+          '<input id="m_pass" required type="password" dir="ltr" placeholder="كلمة المرور الأولية *" />' +
+          '<select id="m_ctr"><option value="">اختر المركز المكلف به</option>' + ctrs.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+'</option>'; }).join('') + '</select>' +
+          '<button type="submit" class="btn-primary">إضافة مدير مركز</button></form>' : '') +
+        '<div class="card table-wrap"><table><thead><tr><th>المدير</th><th>المراكز</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>' +
+        (mgrs.map(function(m){
+          var cNames = (m.centerIds||[]).map(function(id){ var c=ctrs.find(function(x){return x.id===id;}); return c?c.name:''; }).filter(Boolean).join('، ') || 'غير محدد';
+          return '<tr><td><b>'+esc(m.fullName)+'</b> <small dir="ltr">@'+esc(m.username)+'</small></td>' +
+            '<td>'+esc(cNames)+'</td>' +
+            '<td><span class="badge '+(m.status==='active'?'b-ok':'b-warn')+'">'+esc(m.status)+'</span></td>' +
+            '<td class="row-actions">' +
+            (can('managers','edit') ? '<button class="btn-outline btn-sm mgr-reassign" data-id="'+m.id+'">نقل/تعيين مركز</button>' : '') +
+            (can('managers','edit') || can('users','suspend_users') ? '<button class="btn-outline btn-sm u-stat" data-id="'+m.id+'">'+(m.status==='active'?'إيقاف':'تفعيل')+'</button>' : '') +
+            (can('managers','delete') ? '<button class="btn-danger btn-sm mgr-del" data-id="'+m.id+'">حذف مدير المركز</button>' : '') +
+            '</td></tr>';
+        }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا يوجد مديرو مراكز</td></tr>') +
+        '</tbody></table></div>';
+    }
+
+    function renderAcademic(kind) {
+      var stus = visibleStudents(), hls = visibleHalaqat();
+      var arr = kind==='hifz'?DB.memorization:kind==='exams'?DB.exams:kind==='visits'?DB.visits:DB.attendance;
+      var rows = arr.filter(function(r){ return hasCenterAccess(r.centerId); });
+      var formHtml = '';
+      if (can(kind,'create')) {
+        if (kind === 'hifz') {
+          formHtml = '<form id="acadForm" class="card">' +
+            '<div class="grid-3" style="margin-bottom:12px">' +
+            '<div><label style="font-size:12px;font-weight:700">الطالب *</label><select id="ac_stu" required><option value="">اختر الطالب...</option>'+stus.map(function(s){return '<option value="'+s.id+'">'+esc(s.fullName)+'</option>';}).join('')+'</select></div>' +
+            '<div><label style="font-size:12px;font-weight:700">التاريخ</label><input id="ac_date" type="date" value="'+new Date().toISOString().slice(0,10)+'" /></div>' +
+            '<div><label style="font-size:12px;font-weight:700">ملاحظات عامة</label><input id="ac_notes" placeholder="ملاحظات المعلم على جلسة التسميع" /></div>' +
+            '</div>' +
+
+            '<div style="padding:12px;background:var(--g-soft);border-radius:12px;margin-bottom:10px;border:1px solid var(--border)">' +
+            '<label style="display:flex;align-items:center;gap:8px;font-weight:800;color:var(--g-dark);cursor:pointer">' +
+            '<input type="checkbox" id="chk_new" checked style="width:auto" /> 📖 1. الحفظ الجديد (الدرس اليومي)</label>' +
+            '<div id="box_new" class="grid-3" style="margin-top:10px">' +
+            '<div><small>من سورة</small><select id="n_s1">'+SURAHS_AR.slice(1).map(function(n,i){return '<option value="'+(i+1)+'" '+(i+1===41?'selected':'')+'>'+(i+1)+'. '+n+'</option>';}).join('')+'</select></div>' +
+            '<div><small>آية البداية</small><input id="n_a1" type="number" min="1" value="12" /></div>' +
+            '<div><small>إلى سورة</small><select id="n_s2">'+SURAHS_AR.slice(1).map(function(n,i){return '<option value="'+(i+1)+'" '+(i+1===39?'selected':'')+'>'+(i+1)+'. '+n+'</option>';}).join('')+'</select></div>' +
+            '<div><small>آية النهاية</small><input id="n_a2" type="number" min="1" value="30" /></div>' +
+            '<div><small>التقدير</small><select id="n_grade"><option value="ممتاز">ممتاز</option><option value="جيد جداً">جيد جداً</option><option value="جيد">جيد</option><option value="مقبول">مقبول</option><option value="إعادة">إعادة</option></select></div>' +
+            '</div></div>' +
+
+            '<div style="padding:12px;background:var(--gold-soft);border-radius:12px;margin-bottom:10px;border:1px solid var(--gold)">' +
+            '<label style="display:flex;align-items:center;gap:8px;font-weight:800;color:var(--g-dark);cursor:pointer">' +
+            '<input type="checkbox" id="chk_rev" checked style="width:auto" /> 🔄 2. المراجعة (الماضي القريب / البعيد)</label>' +
+            '<div id="box_rev" class="grid-3" style="margin-top:10px">' +
+            '<div><small>من سورة</small><select id="r_s1">'+SURAHS_AR.slice(1).map(function(n,i){return '<option value="'+(i+1)+'" '+(i+1===45?'selected':'')+'>'+(i+1)+'. '+n+'</option>';}).join('')+'</select></div>' +
+            '<div><small>آية البداية</small><input id="r_a1" type="number" min="1" value="1" /></div>' +
+            '<div><small>إلى سورة</small><select id="r_s2">'+SURAHS_AR.slice(1).map(function(n,i){return '<option value="'+(i+1)+'" '+(i+1===42?'selected':'')+'>'+(i+1)+'. '+n+'</option>';}).join('')+'</select></div>' +
+            '<div><small>آية النهاية</small><input id="r_a2" type="number" min="1" value="53" /></div>' +
+            '<div><small>التقدير</small><select id="r_grade"><option value="ممتاز">ممتاز</option><option value="جيد جداً">جيد جداً</option><option value="جيد">جيد</option><option value="مقبول">مقبول</option><option value="إعادة">إعادة</option></select></div>' +
+            '</div></div>' +
+
+            '<div style="padding:12px;background:var(--g-soft);border-radius:12px;margin-bottom:12px;border:1px solid var(--border)">' +
+            '<label style="display:flex;align-items:center;gap:8px;font-weight:800;color:var(--g-dark);cursor:pointer">' +
+            '<input type="checkbox" id="chk_fix" style="width:auto" /> 📌 3. التثبيت / السرد (اختياري)</label>' +
+            '<div id="box_fix" class="grid-3" style="margin-top:10px;display:none">' +
+            '<div><small>من سورة</small><select id="f_s1">'+SURAHS_AR.slice(1).map(function(n,i){return '<option value="'+(i+1)+'" '+(i+1===67?'selected':'')+'>'+(i+1)+'. '+n+'</option>';}).join('')+'</select></div>' +
+            '<div><small>آية البداية</small><input id="f_a1" type="number" min="1" value="1" /></div>' +
+            '<div><small>إلى سورة</small><select id="f_s2">'+SURAHS_AR.slice(1).map(function(n,i){return '<option value="'+(i+1)+'" '+(i+1===67?'selected':'')+'>'+(i+1)+'. '+n+'</option>';}).join('')+'</select></div>' +
+            '<div><small>آية النهاية</small><input id="f_a2" type="number" min="1" value="30" /></div>' +
+            '<div><small>التقدير</small><select id="f_grade"><option value="ممتاز">ممتاز</option><option value="جيد جداً">جيد جداً</option><option value="جيد">جيد</option><option value="مقبول">مقبول</option></select></div>' +
+            '</div></div>' +
+
+            '<button type="submit" class="btn-primary" style="width:100%;padding:12px">💾 حفظ جلسة التسميع الشاملة (الحفظ + المراجعة + التثبيت) في التقرير</button></form>';
+        } else {
+          formHtml = '<form id="acadForm" class="card grid-3">' +
+            (kind==='exams' ? '<select id="ac_stu" required><option value="">اختر الطالب *</option>'+stus.map(function(s){return '<option value="'+s.id+'">'+esc(s.fullName)+'</option>';}).join('')+'</select>' : '') +
+            (kind==='exams' ? '<select id="ex_type"><option value="اختبار حفظ">اختبار حفظ</option><option value="اختبار مراجعة">اختبار مراجعة</option><option value="اختبار أجزاء">اختبار أجزاء</option></select><input id="ex_scope" required placeholder="مقدار الاختبار" /><input id="ex_score" type="number" value="95" />' : '') +
+            (kind==='visits' ? '<select id="vs_halqa" required><option value="">اختر الحلقة *</option>'+hls.map(function(h){return '<option value="'+h.id+'">'+esc(h.name)+'</option>';}).join('')+'</select><input id="vs_rec" placeholder="التوصيات" />' : '') +
+            (kind==='attendance' ? '<select id="at_kind"><option value="student">طالب</option><option value="teacher">معلم</option></select><select id="at_target" required><option value="">اختر الاسم *</option>'+stus.map(function(s){return '<option value="'+s.id+'">'+esc(s.fullName)+'</option>';}).join('')+'</select><select id="at_stat"><option value="حاضر">حاضر</option><option value="غائب">غائب</option><option value="مستأذن">مستأذن</option></select><input id="at_sub" placeholder="البديل (عند غياب المعلم)" />' : '') +
+            '<input id="ac_notes" placeholder="ملاحظات" /><button type="submit" class="btn-primary">حفظ السجل</button></form>';
+        }
+      }
+      return '<h2 style="margin-top:0;color:var(--g-dark)">' + (kind==='hifz'?'الحفظ والمراجعة والتثبيت الموحد':kind==='exams'?'الاختبارات':kind==='visits'?'الزيارات والتوجيه':'الحضور والغياب') + '</h2>' +
+        formHtml + '<div class="card table-wrap"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>النوع / التقدير</th><th>تفاصيل النطاق والصفحات</th></tr></thead><tbody>' +
+        (rows.slice(0,50).map(function(r){ return '<tr><td>'+esc(r.date)+'</td><td><b>'+esc(r.studentName||r.halqaName||r.targetName)+'</b></td><td><span class="badge b-ok">'+esc(r.recordType||r.finalResult||r.recommendationStatus||r.status)+'</span>'+(r.grade?' <small>('+esc(r.grade)+')</small>':'')+'</td><td style="font-size:12px">'+esc(r.summary||r.recommendations||r.notes||'-')+'</td></tr>'; }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد سجلات</td></tr>') +
+        '</tbody></table></div>';
+    }
+
+    function renderTasksAndAchievements() {
+      var stus = visibleStudents(), ctrs = visibleCenters();
+      var tasks = DB.tasks.filter(function(t){ return !t.centerId || hasCenterAccess(t.centerId); });
+      var achs = DB.achievements.filter(function(a){ return !a.centerId || hasCenterAccess(a.centerId); });
+      return '<h2 style="margin-top:0;color:var(--g-dark)">المهام والإنجازات القرآنية</h2>' +
+        '<div class="grid-2">' +
+        '<div class="card"><h3 style="margin-top:0">تكليف مهمة جديدة</h3>' +
+        (can('tasks','create') ? '<form id="taskForm" style="display:grid;gap:8px"><input id="tk_title" required placeholder="عنوان المهمة *" /><select id="tk_ctr"><option value="">كل المراكز</option>'+ctrs.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>';}).join('')+'</select><input id="tk_due" type="date" /><button class="btn-primary">إضافة مهمة</button></form>' : '') +
+        '<div style="margin-top:12px">' + (tasks.map(function(t){ return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><div><b>'+esc(t.title)+'</b> <small style="color:var(--muted)">('+esc(t.due||'-')+')</small></div><button class="btn-outline btn-sm tk-toggle" data-id="'+t.id+'">'+(t.status==='completed'?'مكتملة':'إكمال')+'</button></div>'; }).join('') || '<small style="color:var(--muted)">لا توجد مهام</small>') + '</div></div>' +
+        '<div class="card"><h3 style="margin-top:0">إضافة إنجاز قرآني</h3>' +
+        (can('tasks','create') ? '<form id="achForm" style="display:grid;gap:8px"><select id="ach_stu" required><option value="">اختر الطالب *</option>'+stus.map(function(s){return '<option value="'+s.id+'">'+esc(s.fullName)+'</option>';}).join('')+'</select><input id="ach_title" required placeholder="مثال: إتمام 5 أجزاء / ختم القرآن *" /><button class="btn-gold">تسجيل الإنجاز</button></form>' : '') +
+        '<div style="margin-top:12px">' + (achs.map(function(a){ return '<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><b>'+esc(a.studentName)+'</b> — <span class="badge b-ok">'+esc(a.title)+'</span></div>'; }).join('') || '<small style="color:var(--muted)">لا توجد إنجازات مسجلة</small>') + '</div></div></div>';
+    }
+
+    function renderAnnouncements() {
+      var ctrs = visibleCenters();
+      var anns = (DB.announcements || []).filter(function(a){ return !a.centerId || hasCenterAccess(a.centerId); });
+      return '<h2 style="margin-top:0;color:var(--g-dark)">التعاميم والإعلانات الإدارية</h2>' +
+        (can('announcements','create') || state.user.isSuperAdmin ?
+          '<form id="annForm" class="card grid-3">' +
+          '<input id="an_title" required placeholder="عنوان التعميم أو الإعلان *" />' +
+          '<select id="an_ctr"><option value="">موجه لجميع المراكز</option>'+ctrs.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>';}).join('')+'</select>' +
+          '<input id="an_body" required placeholder="نص التعميم والتوجيه *" />' +
+          '<button type="submit" class="btn-primary">نشر التعميم</button></form>' : '') +
+        '<div class="card">' +
+        (anns.map(function(a){
+          var cn = a.centerId ? ((ctrs.find(function(c){return c.id===a.centerId;})||{}).name || 'مركز') : 'عام لجميع المراكز';
+          return '<div style="padding:12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:10px">' +
+            '<div><span class="badge b-ok">'+esc(cn)+'</span> <b style="margin-right:6px">'+esc(a.title)+'</b>' +
+            '<p style="margin:6px 0 2px;font-size:13px">'+esc(a.body)+'</p>' +
+            '<small style="color:var(--muted)">بواسطة: '+esc(a.author)+' • '+esc(a.date)+'</small></div>' +
+            (state.user.isSuperAdmin || can('announcements','delete') ? '<button class="btn-danger btn-sm an-del" data-id="'+a.id+'">حذف</button>' : '') +
+            '</div>';
+        }).join('') || '<p style="color:var(--muted);text-align:center">لا توجد تعاميم منشورة حالياً</p>') +
+        '</div>';
+    }
+
+    function renderCalc() {
+      var c = state.calc, res = calcReverseMushaf(c.s1, c.a1, c.s2, c.a2);
+      return '<div class="card" style="max-width:760px;margin:auto">' +
+        '<h2 style="margin-top:0;color:var(--g-dark)">حاسبة صفحات القرآن (مصحف المدينة – 604 صفحات)</h2>' +
+        '<p style="font-size:13px;color:var(--muted)">الاتجاه العكسي من سورة الناس إلى الفاتحة مع احتساب الصفحات الطرفية.</p>' +
+        '<div class="grid-2" style="margin:14px 0">' +
+        '<div style="padding:12px;background:var(--g-soft);border-radius:10px"><b>البداية</b><select id="c_s1" style="margin:8px 0">'+SURAHS_AR.slice(1).map(function(n,i){return '<option value="'+(i+1)+'" '+(c.s1===i+1?'selected':'')+'>'+(i+1)+'. '+n+'</option>';}).join('')+'</select><input id="c_a1" type="number" min="1" value="'+c.a1+'" /></div>' +
+        '<div style="padding:12px;background:var(--g-soft);border-radius:10px"><b>النهاية</b><select id="c_s2" style="margin:8px 0">'+SURAHS_AR.slice(1).map(function(n,i){return '<option value="'+(i+1)+'" '+(c.s2===i+1?'selected':'')+'>'+(i+1)+'. '+n+'</option>';}).join('')+'</select><input id="c_a2" type="number" min="1" value="'+c.a2+'" /></div></div>' +
+        '<button id="btnCalcTest" class="btn-gold" style="margin-bottom:12px">اختبار: فصلت (12) ← الزمر (30)</button>' +
+        (!res.valid ? '<div class="alert alert-err">' + esc(res.error) + '</div>' :
+          '<div style="background:linear-gradient(135deg,var(--g-dark),var(--g-mid));color:#fff;padding:18px;border-radius:14px;border:1px solid var(--gold)"><div class="grid-3" style="text-align:center">' +
+          '<div><small>صفحة البداية</small><div style="font-size:28px;font-weight:800;color:var(--gold)">'+res.startPage+'</div></div>' +
+          '<div><small>صفحة النهاية</small><div style="font-size:28px;font-weight:800;color:var(--gold)">'+res.endPage+'</div></div>' +
+          '<div><small>الإجمالي شامل الطرفين</small><div style="font-size:28px;font-weight:800">'+res.inclusivePages+'</div></div></div>' +
+          '<div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2);font-size:12px"><div>• الصفحات الوسطى الكاملة: '+res.fullMiddlePages+'</div><div>• '+esc(res.startMeta)+'</div><div>• '+esc(res.endMeta)+'</div></div></div>') +
+        '</div>';
+    }
+
+    function renderReports() {
+      var ctrs = visibleCenters(), headers = [], rows = [];
+      function fC(arr) { return arr.filter(function(x){ return hasCenterAccess(x.centerId||x.id) && (!state.reportCenter || (x.centerId||x.id)===state.reportCenter); }); }
+      if (state.reportType==='centers') { headers=['الرمز','المركز','الموقع','المدير','الحالة']; rows=fC(DB.centers.filter(function(c){return !c.deletedAt;})).map(function(c){return [c.code,c.name,c.location||'-',c.managerName||'-',c.status];}); }
+      else if (state.reportType==='students') { headers=['الطالب','المركز','الصف','الحالة']; rows=fC(DB.students.filter(function(s){return !s.deletedAt;})).map(function(s){return [s.fullName,(ctrs.find(function(c){return c.id===s.centerId;})||{}).name||'-',s.grade,s.status];}); }
+      else if (state.reportType==='hifz') {
+        headers=['التاريخ','الطالب','البنود المسجلة','تفاصيل الحفظ والمراجعة والتثبيت','إجمالي الصفحات','التقدير العام'];
+        rows=fC(DB.memorization).map(function(r){ return [r.date, r.studentName, r.recordType, r.summary, r.pages + ' صفحة', r.grade]; });
+      }
+      else { headers=['اسم المستخدم','الاسم','الدور','الحالة']; rows=DB.users.filter(function(u){return !u.deletedAt;}).map(function(u){return [u.username,u.fullName,getRole(u.roleId).name,u.status];}); }
+
+      var logoImg = (DB.appSettings && DB.appSettings.headerLogo) || '';
+      return '<div class="no-print" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px"><h2 style="margin:0;color:var(--g-dark)">التقارير والطباعة والتصدير</h2>' +
+        '<div style="display:flex;gap:8px">' + (can('reports','print')?'<button id="btnPrint" class="btn-primary">🖨️ طباعة / PDF</button>':'') + (can('reports','export')?'<button id="btnExcel" class="btn-gold">📊 تصدير Excel</button>':'') + '</div></div>' +
+        '<div class="card no-print grid-3"><select id="rep_type"><option value="centers">المراكز</option><option value="students" '+(state.reportType==='students'?'selected':'')+'>الطلاب</option><option value="hifz" '+(state.reportType==='hifz'?'selected':'')+'>التسميع (الحفظ والمراجعة والتثبيت)</option><option value="users" '+(state.reportType==='users'?'selected':'')+'>الحسابات</option></select>' +
+        '<select id="rep_center"><option value="">جميع المراكز</option>'+ctrs.map(function(c){return '<option value="'+c.id+'" '+(state.reportCenter===c.id?'selected':'')+'>'+esc(c.name)+'</option>';}).join('')+'</select>' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input id="rep_bw" type="checkbox" style="width:auto" '+(state.printBW?'checked':'')+'/> طباعة أبيض وأسود</label></div>' +
+        '<div class="card '+(state.printBW?'print-bw':'')+'" id="printSheet">' +
+        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">' +
+        (logoImg ? '<img src="'+esc(logoImg)+'" style="width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--gold)" />' : '') +
+        '<h3 style="margin:0">' + esc((DB.appSettings && DB.appSettings.orgName) || 'منظومة رفيق الحافظ') + ' – تقرير ('+esc(state.reportType)+')</h3></div>' +
+        '<div class="table-wrap"><table><thead><tr><th>#</th>'+headers.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>' +
+        (rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td>'+r.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';}).join('') || '<tr><td colspan="'+(headers.length+1)+'" style="text-align:center">لا توجد بيانات</td></tr>') +
+        '</tbody></table></div><div class="print-footer" style="display:none">تصميم م. عبد الماجد حمود الشرعبي | رقم التواصل: 782352422</div></div>';
+    }
+
+    function renderSettings() {
+      var s = DB.appSettings || {};
+      var isSA = state.user && state.user.isSuperAdmin;
+      var gallery = Array.isArray(s.galleryImages) ? s.galleryImages : [];
+
+      return '<h2 style="margin-top:0;color:var(--g-dark)">⚙️ إعدادات الحساب والنظام وترويسة التطبيق</h2>' +
+        '<div class="grid-2">' +
+        '<div class="card"><h3 style="margin-top:0">🔐 أمان الحساب وتغيير بيانات الدخول</h3>' +
+        '<p style="font-size:12px;color:var(--muted)">يمكنك تحديث اسمك المعروض أو تغيير اسم المستخدم وكلمة المرور الخاصة بك في أي وقت.</p>' +
+        '<form id="selfAccountForm" style="display:grid;gap:10px">' +
+        '<div><label style="font-size:12px;font-weight:700">الاسم الكامل</label><input id="sa_fullname" required value="'+esc(state.user.fullName)+'" /></div>' +
+        '<div><label style="font-size:12px;font-weight:700">اسم المستخدم للدخول</label><input id="sa_username" required dir="ltr" value="'+esc(state.user.username)+'" /></div>' +
+        '<div><label style="font-size:12px;font-weight:700">كلمة المرور الحالية (مطلوبة عند تغيير كلمة المرور)</label><input id="sa_oldpw" type="password" dir="ltr" autocomplete="current-password" placeholder="أدخل كلمة المرور الحالية" /></div>' +
+        '<div><label style="font-size:12px;font-weight:700">كلمة المرور الجديدة (اتركها فارغة للإبقاء على الحالية)</label><input id="sa_newpw1" type="password" dir="ltr" autocomplete="new-password" placeholder="8 أحرف على الأقل" /></div>' +
+        '<div><label style="font-size:12px;font-weight:700">تأكيد كلمة المرور الجديدة</label><input id="sa_newpw2" type="password" dir="ltr" autocomplete="new-password" placeholder="••••••••" /></div>' +
+        '<button type="submit" class="btn-primary">💾 حفظ تحديثات الحساب وكلمة المرور</button>' +
+        '</form></div>' +
+
+        '<div class="card"><h3 style="margin-top:0">🎨 تخصيص المظهر والمرونة</h3>' +
+        '<form id="uiPrefsForm" style="display:grid;gap:10px">' +
+        (isSA ? '<div><label style="font-size:12px;font-weight:700">اسم المؤسسة / المنظومة في الترويسة والتقارير</label><input id="set_org" value="'+esc(s.orgName||'منظومة رفيق الحافظ القرآنية')+'" /></div>' : '') +
+        '<div><label style="font-size:12px;font-weight:700">سمة الألوان (Theme)</label>' +
+        '<select id="set_theme"><option value="emerald" '+(s.themePalette==='emerald'?'selected':'')+'>الزمردي والذهبي (افتراضي)</option><option value="royal" '+(s.themePalette==='royal'?'selected':'')+'>الأزرق الملكي والذهبي</option><option value="sand" '+(s.themePalette==='sand'?'selected':'')+'>الرملي الدافئ والذهبي</option></select></div>' +
+        '<div><label style="font-size:12px;font-weight:700">حجم الخط لراحة القراءة</label>' +
+        '<select id="set_font"><option value="0.92" '+(String(s.fontScale)==='0.92'?'selected':'')+'>صغير (مضغوط)</option><option value="1" '+(String(s.fontScale||'1')==='1'?'selected':'')+'>متوسط (قياسي)</option><option value="1.1" '+(String(s.fontScale)==='1.1'?'selected':'')+'>كبير (مريح للعين)</option></select></div>' +
+        (isSA ?
+          '<div style="padding:10px;background:var(--gold-soft);border-radius:10px;border:1px solid var(--gold)">' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700"><input id="set_maint" type="checkbox" style="width:auto" '+(s.maintenanceMode?'checked':'')+'/> تفعيل وضع الصيانة (يمنع دخول غير المدير العام مؤقتاً)</label>' +
+          '<input id="set_maint_msg" style="margin-top:8px" placeholder="رسالة الصيانة للزوار" value="'+esc(s.maintenanceMsg||'')+'" /></div>' : '') +
+        '<button type="submit" class="btn-gold">✨ تطبيق وحفظ الإعدادات</button>' +
+        '</form></div></div>' +
+
+        (isSA ?
+          '<div class="card"><h3 style="margin-top:0">🖼️ صورة ترويسة التطبيق ومعرض الصور (من جهازك)</h3>' +
+          '<p style="font-size:12px;color:var(--muted)">اختر صوراً من معرض الصور في هاتفك أو جهازك لتعيينها كشعار للترويسة أو غلاف للرئيسية أو حفظها في معرض التطبيق.</p>' +
+          '<div class="grid-3" style="margin-bottom:14px">' +
+          '<div style="padding:12px;background:var(--g-soft);border-radius:12px;text-align:center">' +
+          '<b>1. شعار الترويسة والقائمة</b>' +
+          (s.headerLogo ? '<img src="'+esc(s.headerLogo)+'" style="width:74px;height:74px;border-radius:14px;object-fit:cover;margin:8px auto;display:block;border:1.5px solid var(--gold)" />' : '<div style="margin:12px 0;font-size:12px;color:var(--muted)">الشعار الافتراضي</div>') +
+          '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">' +
+          '<label class="btn-primary btn-sm" style="cursor:pointer">📷 اختيار من المعرض<input id="inp_header_logo" type="file" accept="image/*" style="display:none" /></label>' +
+          (s.headerLogo ? '<button type="button" id="clr_header_logo" class="btn-danger btn-sm">إزالة</button>' : '') +
+          '</div></div>' +
+
+          '<div style="padding:12px;background:var(--g-soft);border-radius:12px;text-align:center">' +
+          '<b>2. غلاف ترويسة لوحة التحكم</b>' +
+          (s.heroBannerImage ? '<img src="'+esc(s.heroBannerImage)+'" style="width:100%;height:74px;border-radius:10px;object-fit:cover;margin:8px auto;display:block;border:1.5px solid var(--gold)" />' : '<div style="margin:12px 0;font-size:12px;color:var(--muted)">بدون غلاف مخصص</div>') +
+          '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">' +
+          '<label class="btn-gold btn-sm" style="cursor:pointer">🖼️ اختيار غلاف<input id="inp_hero_img" type="file" accept="image/*" style="display:none" /></label>' +
+          (s.heroBannerImage ? '<button type="button" id="clr_hero_img" class="btn-danger btn-sm">إزالة</button>' : '') +
+          '</div></div>' +
+
+          '<div style="padding:12px;background:var(--gold-soft);border-radius:12px;text-align:center;border:1px solid var(--gold)">' +
+          '<b>3. إضافة صور لمعرض التطبيق</b>' +
+          '<p style="font-size:11px;color:var(--muted);margin:8px 0">يمكنك تحديد عدة صور دفعة واحدة من معرض الصور</p>' +
+          '<label class="btn-primary btn-sm" style="cursor:pointer">➕ إضافة صور للمعرض<input id="inp_gallery_imgs" type="file" accept="image/*" multiple style="display:none" /></label>' +
+          '</div></div>' +
+
+          (gallery.length ?
+            '<div><b>معرض الصور المحفوظة (' + gallery.length + '):</b><div class="gallery-grid">' +
+            gallery.map(function(g){
+              return '<div class="gallery-item"><img src="'+esc(g.data)+'" />' +
+                '<div style="padding:5px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center">' +
+                '<button type="button" class="btn-outline btn-sm gal-set-logo" data-id="'+g.id+'" title="تعيين كشعار">شعار</button>' +
+                '<button type="button" class="btn-outline btn-sm gal-set-hero" data-id="'+g.id+'" title="تعيين كغلاف">غلاف</button>' +
+                '<button type="button" class="btn-danger btn-sm gal-del" data-id="'+g.id+'">×</button>' +
+                '</div></div>';
+            }).join('') +
+            '</div></div>' : '') +
+          '</div>' : '');
+    }
+
+    function renderDevTools() {
+      var isSA = state.user && state.user.isSuperAdmin;
+      var orphanStudents = DB.students.filter(function(s){ return !s.deletedAt && !DB.centers.some(function(c){ return c.id===s.centerId && !c.deletedAt; }); }).length;
+      var orphanHalaqat = DB.halaqat.filter(function(h){ return !h.deletedAt && !DB.centers.some(function(c){ return c.id===h.centerId && !c.deletedAt; }); }).length;
+      var dbBytes = new Blob([JSON.stringify(DB)]).size;
+      var tickets = DB.devTickets || [];
+
+      return '<h2 style="margin-top:0;color:var(--g-dark)">🛠️ التطوير وإصلاح المشاكل</h2>' +
+        '<div class="grid-3">' +
+        '<div class="card"><b>حالة التخزين المحلي</b><div class="stat-num" style="font-size:1.3rem">' + (dbBytes / 1024).toFixed(1) + ' KB</div><small style="color:var(--muted)">IndexedDB + LocalStorage</small></div>' +
+        '<div class="card"><b>بيانات المصحف (604)</b><div class="stat-num" style="font-size:1.3rem">' + (hafsLists ? 'مخزنة محلياً ✅' : 'غير محملة ⚠️') + '</div><small style="color:var(--muted)">دقة حساب الصفحات العكسية</small></div>' +
+        '<div class="card"><b>فحص سلامة الروابط</b><div class="stat-num" style="font-size:1.3rem">' + (orphanStudents + orphanHalaqat === 0 ? 'سليمة 100% ✅' : (orphanStudents + orphanHalaqat) + ' ملاحظة ⚠️') + '</div><small style="color:var(--muted)">طلاب/حلقات دون مركز نشط</small></div>' +
+        '</div>' +
+
+        (isSA ?
+          '<div class="card"><h3 style="margin-top:0">🔧 أدوات الصيانة والإصلاح الفوري للمدير العام</h3>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<button id="dev_repair" class="btn-primary">🩺 فحص وإصلاح تناسق قاعدة البيانات</button>' +
+          '<button id="dev_quran" class="btn-gold">📖 تحديث وحفظ بيانات المصحف محلياً</button>' +
+          '<button id="dev_cache" class="btn-outline">🔄 تحديث الكاش وملفات التطبيق</button>' +
+          '<button id="dev_trim_logs" class="btn-outline">🧹 تنظيف سجل العمليات القديم (الإبقاء على آخر 100)</button>' +
+          '</div></div>' : '') +
+
+        '<div class="card"><h3 style="margin-top:0">💡 سجل التطوير والمقترحات ومتابعة الأعطال</h3>' +
+        '<form id="devTicketForm" class="grid-3" style="margin-bottom:14px">' +
+        '<select id="dt_type"><option value="ميزة تطويرية">✨ اقتراح تطوير وميزة جديدة</option><option value="بلاغ مشكلة">🐞 الإبلاغ عن مشكلة / خطأ</option><option value="تحسين واجهة">🎨 تحسين تجربة الاستخدام</option></select>' +
+        '<input id="dt_title" required placeholder="عنوان التطوير أو المشكلة *" />' +
+        '<input id="dt_desc" required placeholder="وصف مختصر للتفاصيل *" />' +
+        '<button type="submit" class="btn-primary">إضافة للسجل</button></form>' +
+        '<div class="table-wrap"><table><thead><tr><th>النوع</th><th>العنوان</th><th>التفاصيل</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>' +
+        (tickets.map(function(t){
+          return '<tr><td><span class="badge b-warn">'+esc(t.type)+'</span></td><td><b>'+esc(t.title)+'</b></td><td style="font-size:12px">'+esc(t.desc)+'</td>' +
+            '<td><span class="badge '+(t.status==='resolved'?'b-ok':'b-warn')+'">'+(t.status==='resolved'?'تم الإنجاز':'قيد المتابعة')+'</span></td>' +
+            '<td class="row-actions">' +
+            (isSA ? '<button class="btn-outline btn-sm dt-toggle" data-id="'+t.id+'">'+(t.status==='resolved'?'إعادة فتح':'تم الحل')+'</button>' : '') +
+            (isSA ? '<button class="btn-danger btn-sm dt-del" data-id="'+t.id+'">حذف</button>' : '') +
+            '</td></tr>';
+        }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد ملاحظات تطوير أو أعطال مسجلة</td></tr>') +
+        '</tbody></table></div></div>';
+    }
+
+    function renderAdmin(kind) {
+      if (kind === 'settings') return renderSettings();
+      if (kind === 'dev_tools') return renderDevTools();
+      var ctrs = visibleCenters();
+      if (kind === 'users') {
+        var users = DB.users.filter(function(u){ return !u.deletedAt && (state.user.isSuperAdmin || u.centerIds.some(hasCenterAccess)); });
+        return '<h2 style="margin-top:0;color:var(--g-dark)">إدارة الحسابات والمستخدمين</h2>' +
+          (can('users','manage_accounts') ? '<form id="uCreateForm" class="card grid-3"><input id="uc_uname" required dir="ltr" placeholder="اسم المستخدم *" /><input id="uc_pass" required type="password" dir="ltr" placeholder="كلمة المرور الأولية *" /><input id="uc_name" required placeholder="الاسم الكامل *" /><select id="uc_role" required><option value="">الدور *</option>'+DB.roles.filter(function(r){return state.user.isSuperAdmin||r.code!=='super_admin';}).map(function(r){return '<option value="'+r.id+'">'+esc(r.name)+'</option>';}).join('')+'</select><select id="uc_ctr"><option value="">المركز التابع له</option>'+ctrs.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>';}).join('')+'</select><button type="submit" class="btn-primary">إنشاء الحساب</button></form>' : '') +
+          '<div class="card table-wrap"><table><thead><tr><th>المستخدم</th><th>الدور</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>' +
+          users.map(function(u){ return '<tr><td><b>'+esc(u.fullName)+'</b> <small dir="ltr">@'+esc(u.username)+'</small></td><td>'+esc(getRole(u.roleId).name)+'</td><td><span class="badge '+(u.status==='active'?'b-ok':'b-warn')+'">'+esc(u.status)+'</span></td><td class="row-actions"><button class="btn-outline btn-sm u-reset" data-id="'+u.id+'">تغيير كلمة المرور</button>'+(!u.isSuperAdmin?'<button class="btn-outline btn-sm u-stat" data-id="'+u.id+'">'+(u.status==='active'?'إيقاف':'تفعيل')+'</button><button class="btn-outline btn-sm u-perms" data-id="'+u.id+'">الصلاحيات</button><button class="btn-danger btn-sm u-del" data-id="'+u.id+'">حذف</button>':'')+'</td></tr>'; }).join('') +
+          '</tbody></table></div>';
+      }
+      if (kind === 'permissions') {
+        var target = DB.users.find(function(u){ return u.id===state.permTargetId && !u.isSuperAdmin; });
+        var eff = target ? getUserEffectivePerms(target) : {};
+        return '<h2 style="margin-top:0;color:var(--g-dark)">إدارة الصلاحيات</h2><div class="card">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><select id="p_target" style="max-width:260px"><option value="">اختر المستخدم...</option>' +
+          DB.users.filter(function(u){return !u.isSuperAdmin&&!u.deletedAt;}).map(function(u){return '<option value="'+u.id+'" '+(state.permTargetId===u.id?'selected':'')+'>'+esc(u.fullName)+'</option>';}).join('') +
+          '</select>' + (target ? '<button id="p_save" class="btn-primary">حفظ</button><button id="p_grant_all" class="btn-gold">منح الكل</button><button id="p_reset" class="btn-outline">الافتراضي</button><button id="p_revoke" class="btn-danger">إيقاف الكل</button>' : '') + '</div>' +
+          (target ? '<div class="grid-2">'+MODULES.map(function(m){ return '<div style="padding:10px;background:var(--g-soft);border-radius:10px"><b>'+m[1]+'</b>'+ACTIONS.map(function(a){ return '<label style="display:flex;gap:6px;font-size:12px;margin-top:4px"><input type="checkbox" class="p-chk" data-key="'+m[0]+'.'+a[0]+'" style="width:auto" '+(eff[m[0]+'.'+a[0]]?'checked':'')+'/> '+a[1]+'</label>'; }).join('')+'</div>'; }).join('')+'</div>' : '') + '</div>';
+      }
+      if (kind === 'archive') {
+        var items = DB.archive.filter(function(a){ return !a.restoredAt && !a.permanentlyDeletedAt; });
+        return '<h2 style="margin-top:0;color:var(--g-dark)">الأرشيف وسلة المحذوفات</h2><div class="card table-wrap"><table><thead><tr><th>العنصر</th><th>القسم</th><th>الإجراء</th><th>إجراءات</th></tr></thead><tbody>' +
+          (items.map(function(a){ return '<tr><td>'+esc(a.title)+'</td><td>'+esc(a.entityType)+'</td><td>'+esc(a.actionKind)+'</td><td class="row-actions"><button class="btn-primary btn-sm arch-restore" data-id="'+a.id+'">استعادة</button>'+(state.user.isSuperAdmin?'<button class="btn-danger btn-sm arch-perm" data-id="'+a.id+'">حذف نهائي</button>':'')+'</td></tr>'; }).join('') || '<tr><td colspan="4" style="text-align:center">الأرشيف فارغ</td></tr>') + '</tbody></table></div>';
+      }
+      if (kind === 'audit') {
+        return '<h2 style="margin-top:0;color:var(--g-dark)">سجل العمليات</h2><div class="card table-wrap"><table><thead><tr><th>التاريخ</th><th>المستخدم</th><th>العملية</th><th>التفاصيل</th></tr></thead><tbody>' +
+          DB.auditLogs.slice(0,80).map(function(a){ return '<tr><td style="font-size:11px">'+new Date(a.at).toLocaleString('ar-YE')+'</td><td>'+esc(a.actorName)+'</td><td>'+esc(a.actionType)+'</td><td>'+esc(a.details)+'</td></tr>'; }).join('') + '</tbody></table></div>';
+      }
+      var cc = DB.cloudConfig || {};
+      return '<h2 style="margin-top:0;color:var(--g-dark)">النسخ الاحتياطي والربط السحابي</h2>' +
+        '<div class="card" style="display:flex;gap:10px;flex-wrap:wrap">' +
+        '<button id="bkp_full" class="btn-primary">💾 تحميل نسخة احتياطية كاملة (JSON)</button>' +
+        '<label class="btn-gold" style="cursor:pointer;padding:9px 14px;border-radius:10px;font-size:.88rem;font-weight:700">📥 استعادة نسخة احتياطية <input id="bkp_restore_file" type="file" accept=".json" style="display:none" /></label></div>' +
+        (state.user.isSuperAdmin ?
+          '<div class="card"><h3 style="margin-top:0">إعداد قاعدة بيانات سحابية مشتركة (Supabase REST)</h3>' +
+          '<p style="font-size:12px;color:var(--muted)">أدخل رابط المشروع ومفتاح anon العام لمزامنة البيانات المشتركة لمن تمنحه الصلاحية فقط، مع بقاء النسخة المحلية والعمل دون إنترنت فعالين.</p>' +
+          '<form id="cloudForm" class="grid-2" style="gap:10px">' +
+          '<input id="cl_url" dir="ltr" placeholder="https://xxxx.supabase.co" value="'+esc(cc.url||'')+'" />' +
+          '<input id="cl_key" type="password" dir="ltr" placeholder="Supabase anon public key" value="'+esc(cc.anonKey||'')+'" />' +
+          '<input id="cl_tbl" dir="ltr" placeholder="اسم الجدول (افتراضي: rafiq_state)" value="'+esc(cc.table||'rafiq_state')+'" />' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:13px"><input id="cl_en" type="checkbox" style="width:auto" '+(cc.enabled?'checked':'')+'/> تفعيل المزامنة السحابية</label>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1"><button type="submit" class="btn-primary">حفظ إعدادات الربط</button><button type="button" id="cl_push" class="btn-gold">رفع البيانات للسحابة</button><button type="button" id="cl_pull" class="btn-outline">سحب البيانات من السحابة</button></div></form></div>' : '');
+    }
+
+    function render() {
+      if (state.needsInitialSetup || !state.user || state.user.mustChangePassword) return renderLogin();
+      document.body.classList.toggle('dark', state.dark);
+      applyAppearance();
+
+      var nav = [
+        ['dashboard','لوحة التحكم','📊',true],
+        ['centers','إدارة المراكز','🏛️',can('centers','view')],
+        ['managers','مديرو المراكز','👔',can('managers','view')||state.user.isSuperAdmin],
+        ['halaqat','إدارة الحلقات','📖',can('halaqat','view')],
+        ['teachers','إدارة المعلمين','👨‍🏫',can('teachers','view')],
+        ['students','إدارة الطلاب','🎓',can('students','view')],
+        ['hifz','الحفظ والمراجعة','📝',can('hifz','view')],
+        ['exams','الاختبارات','🏆',can('exams','view')],
+        ['visits','الزيارات والتوجيه','📋',can('visits','view')],
+        ['attendance','الحضور والغياب','📅',can('attendance','view')],
+        ['tasks','المهام والإنجازات','✅',can('tasks','view')],
+        ['announcements','التعاميم والإعلانات','📢',can('announcements','view')||state.user.isSuperAdmin],
+        ['reports','التقارير والطباعة','🖨️',can('reports','view')],
+        ['calc','حاسبة المصحف 604','🧮',true],
+        ['users','إدارة المستخدمين','👥',state.user.isSuperAdmin||can('users','view')],
+        ['permissions','إدارة الصلاحيات','🛡️',state.user.isSuperAdmin||can('permissions','view')],
+        ['archive','الأرشيف والمحذوفات','🗄️',state.user.isSuperAdmin||can('archive','view')],
+        ['audit','سجل العمليات','📜',state.user.isSuperAdmin||can('audit','view')],
+        ['backups','النسخ الاحتياطي','💾',state.user.isSuperAdmin],
+        ['settings','الإعدادات','⚙️',true],
+        ['dev_tools','التطوير وإصلاح المشاكل','🛠️',state.user.isSuperAdmin||can('dev_tools','view')]
+      ].filter(function(x){ return x[3]; });
+
+      var body = state.tab==='dashboard'?renderDashboard()
+        : state.tab==='managers'?renderManagers()
+        : state.tab==='announcements'?renderAnnouncements()
+        : ['centers','halaqat','teachers','students'].indexOf(state.tab)>=0?renderEntities(state.tab)
+        : ['hifz','exams','visits','attendance'].indexOf(state.tab)>=0?renderAcademic(state.tab)
+        : state.tab==='tasks'?renderTasksAndAchievements()
+        : state.tab==='calc'?renderCalc()
+        : state.tab==='reports'?renderReports()
+        : renderAdmin(state.tab);
+
+      var logoImg = (DB.appSettings && DB.appSettings.headerLogo) || '';
+
+      appEl.innerHTML = '<div class="layout">' +
+        '<aside class="sidebar no-print '+(state.mobileMenu?'open':'')+'"><div>' +
+        '<div class="sidebar-head" style="display:flex;align-items:center;gap:10px">' +
+        (logoImg ? '<img src="'+esc(logoImg)+'" class="app-logo-img" />' : '') +
+        '<div><h1>رفيق الحافظ – 3</h1><small>'+esc(state.user.fullName)+'</small></div></div>' +
+        '<div class="nav">'+nav.map(function(n){return '<button class="nav-btn '+(state.tab===n[0]?'active':'')+'" data-nav="'+n[0]+'"><span>'+n[2]+'</span><span>'+n[1]+'</span></button>';}).join('')+'</div></div>' +
+        '<div class="credit" style="color:rgba(255,255,255,.72)">تصميم م. عبد الماجد حمود الشرعبي<br/>782352422</div></aside>' +
+        '<div class="main-wrap"><header class="topbar no-print"><div style="display:flex;gap:8px;align-items:center">' +
+        '<button class="btn-outline mobile-toggle" id="btnMob">☰ القائمة</button>' +
+        (logoImg ? '<img src="'+esc(logoImg)+'" style="width:32px;height:32px;border-radius:8px;object-fit:cover;border:1px solid var(--gold)" />' : '') +
+        '<span class="badge '+(navigator.onLine?'b-ok':'b-warn')+'">'+(navigator.onLine?'متصل':'دون إنترنت')+'</span>' +
+        (DB.appSettings && DB.appSettings.maintenanceMode ? '<span class="badge b-err">وضع الصيانة مفعّل</span>' : '') +
+        (deferredInstallPrompt ? '<button class="btn-gold btn-sm" id="btnInstallApp">📲 تثبيت كتطبيق</button>' : '') +
+        '</div><div style="display:flex;gap:8px;align-items:center">' +
+        '<button class="btn-outline btn-sm" data-nav="settings" title="الإعدادات">⚙️</button>' +
+        '<button class="btn-outline btn-sm" id="btnDark">'+(state.dark?'☀️':'🌙')+'</button>' +
+        '<button class="btn-danger btn-sm" id="btnLogout">خروج</button></div></header>' +
+        '<main class="content">' + (state.alert?'<div class="alert no-print '+(state.alert.type==='ok'?'alert-ok':'alert-err')+'">'+esc(state.alert.text)+'</div>':'') + body + '</main>' +
+        '<footer class="credit no-print">تصميم م. عبد الماجد حمود الشرعبي | رقم التواصل: 782352422</footer></div></div>' +
+        (state.modal ? '<div class="modal-backdrop" id="modalBg"><div class="modal">'+state.modal+'</div></div>' : '');
+
+      bindEvents();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('[data-nav]').forEach(function(el){ el.onclick = function(){ state.tab=el.dataset.nav; state.mobileMenu=false; state.alert=null; persistSession(state.user); render(); }; });
+      var bi = document.getElementById('btnInstallApp');
+      if (bi) bi.onclick = async function(){ if(!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt=null; render(); };
+      var bm = document.getElementById('btnMob'); if (bm) bm.onclick = function(){ state.mobileMenu=!state.mobileMenu; render(); };
+      var bd = document.getElementById('btnDark'); if (bd) bd.onclick = function(){ state.dark=!state.dark; persistSession(state.user); render(); };
+      var bl = document.getElementById('btnLogout'); if (bl) bl.onclick = function(){ state.user=null; persistSession(null); state.alert=null; render(); };
+      var mbg = document.getElementById('modalBg'); if (mbg) mbg.onclick = function(e){ if(e.target.id==='modalBg'){state.modal=null;render();} };
+
+      var fs = document.getElementById('fSearch'); if (fs) fs.oninput = function(e){ state.search=e.target.value; render(); document.getElementById('fSearch').focus(); };
+      var fc = document.getElementById('fCenter'); if (fc) fc.onchange = function(e){ state.filterCenter=e.target.value; render(); };
+      var fst = document.getElementById('fStatus'); if (fst) fst.onchange = function(e){ state.filterStatus=e.target.value; render(); };
+
+      var chkNew = document.getElementById('chk_new');
+      if (chkNew) chkNew.onchange = function(){ document.getElementById('box_new').style.display = chkNew.checked ? 'grid' : 'none'; };
+      var chkRev = document.getElementById('chk_rev');
+      if (chkRev) chkRev.onchange = function(){ document.getElementById('box_rev').style.display = chkRev.checked ? 'grid' : 'none'; };
+      var chkFix = document.getElementById('chk_fix');
+      if (chkFix) chkFix.onchange = function(){ document.getElementById('box_fix').style.display = chkFix.checked ? 'grid' : 'none'; };
+
+      document.querySelectorAll('.open-profile').forEach(function(b){ b.onclick = function(){
+        var item = DB[b.dataset.kind].find(function(x){return x.id===b.dataset.id;}); if (!item) return;
+        var extra = '';
+        if (b.dataset.kind === 'students') {
+          var sMems = DB.memorization.filter(function(m){return m.studentId===item.id;});
+          var sExms = DB.exams.filter(function(x){return x.studentId===item.id;});
+          var sAchs = DB.achievements.filter(function(a){return a.studentId===item.id;});
+          extra = '<div style="margin-top:10px;padding:10px;background:var(--g-soft);border-radius:8px;font-size:12px">' +
+            '<b>الملف الشامل للطالب:</b> سجلات الحفظ ('+sMems.length+') • الاختبارات ('+sExms.length+') • الإنجازات ('+sAchs.length+')</div>';
+        }
+        state.modal = '<div style="display:flex;justify-content:space-between"><h3 style="margin:0">'+esc(item.name||item.fullName)+'</h3><button class="btn-outline btn-sm" id="closeM">إغلاق</button></div>' + extra +
+          '<pre style="font-size:12px;overflow-x:auto">'+esc(JSON.stringify(item,null,2))+'</pre>';
+        render(); document.getElementById('closeM').onclick = function(){ state.modal=null; render(); };
+      }; });
+
+      function openEntModal(kind, ex) {
+        var ctrs = visibleCenters(), hls = visibleHalaqat(), tchs = visibleTeachers();
+        state.modal = '<h3 style="margin-top:0">'+(ex?'تعديل':'إضافة')+'</h3><form id="entForm" style="display:grid;gap:10px">' +
+          (kind==='centers' ? '<input id="ef_code" required placeholder="رمز المركز *" value="'+esc(ex?ex.code:'')+'" /><input id="ef_name" required placeholder="اسم المركز *" value="'+esc(ex?ex.name:'')+'" /><input id="ef_loc" placeholder="الموقع" value="'+esc(ex?ex.location:'')+'" /><input id="ef_mgr" placeholder="المدير" value="'+esc(ex?ex.managerName:'')+'" />'
+            : '<select id="ef_ctr" required><option value="">اختر المركز *</option>'+ctrs.map(function(c){return '<option value="'+c.id+'" '+(ex&&ex.centerId===c.id?'selected':'')+'>'+esc(c.name)+'</option>';}).join('')+'</select>') +
+          (kind==='halaqat' ? '<input id="ef_name" required placeholder="اسم الحلقة *" value="'+esc(ex?ex.name:'')+'" /><select id="ef_tch"><option value="">المعلم</option>'+tchs.map(function(t){return '<option value="'+t.id+'">'+esc(t.fullName)+'</option>';}).join('')+'</select><input id="ef_time" placeholder="الوقت" value="'+esc(ex?ex.time:'')+'" />' : '') +
+          (kind==='teachers' ? '<input id="ef_fn" required placeholder="الاسم الرباعي *" value="'+esc(ex?ex.fullName:'')+'" /><input id="ef_ph" placeholder="الهاتف" value="'+esc(ex?ex.phone:'')+'" />' : '') +
+          (kind==='students' ? '<input id="ef_fn" required placeholder="الاسم الرباعي *" value="'+esc(ex?ex.fullName:'')+'" /><select id="ef_hlq"><option value="">الحلقة</option>'+hls.map(function(h){return '<option value="'+h.id+'">'+esc(h.name)+'</option>';}).join('')+'</select><select id="ef_gr">'+GRADES.map(function(g){return '<option value="'+g+'">'+g+'</option>';}).join('')+'</select><input id="ef_prev" placeholder="الحفظ السابق" value="'+esc(ex?ex.prevHifz:'')+'" />' : '') +
+          '<div style="display:flex;gap:8px"><button class="btn-primary">حفظ</button><button type="button" class="btn-outline" id="cancelM">إلغاء</button></div></form>';
+        render();
+        document.getElementById('cancelM').onclick = function(){ state.modal=null; render(); };
+        document.getElementById('entForm').onsubmit = async function(e) {
+          e.preventDefault();
+          var cid = kind==='centers' ? (ex?ex.id:uid()) : document.getElementById('ef_ctr').value;
+          if (!guard(kind, ex?'edit':'create', kind==='centers'?null:cid)) return;
+          var obj = ex ? Object.assign({}, ex) : { id: cid, status: kind==='students'?'continuing':'active', deletedAt: null, createdAt: new Date().toISOString() };
+          if (kind==='centers') { obj.code=document.getElementById('ef_code').value; obj.name=document.getElementById('ef_name').value; obj.location=document.getElementById('ef_loc').value; obj.managerName=document.getElementById('ef_mgr').value; }
+          else if (kind==='halaqat') { obj.centerId=cid; obj.name=document.getElementById('ef_name').value; obj.teacherId=document.getElementById('ef_tch').value||null; obj.time=document.getElementById('ef_time').value; }
+          else if (kind==='teachers') { obj.centerId=cid; obj.fullName=document.getElementById('ef_fn').value; obj.phone=document.getElementById('ef_ph').value; }
+          else { obj.centerId=cid; obj.fullName=document.getElementById('ef_fn').value; obj.halqaId=document.getElementById('ef_hlq').value||null; obj.grade=document.getElementById('ef_gr').value; obj.prevHifz=document.getElementById('ef_prev').value; }
+          if (ex) { var idx=DB[kind].findIndex(function(x){return x.id===ex.id;}); DB[kind][idx]=obj; } else DB[kind].unshift(obj);
+          addAudit(ex?'UPDATE':'CREATE', kind, obj.id, obj.name||obj.fullName); await saveDB(); state.modal=null; notifyUser('ok','تم الحفظ');
+        };
+      }
+      var ba = document.getElementById('btnAddEntity'); if (ba) ba.onclick = function(){ openEntModal(state.tab); };
+      document.querySelectorAll('.edit-ent').forEach(function(b){ b.onclick = function(){ openEntModal(b.dataset.kind, DB[b.dataset.kind].find(function(x){return x.id===b.dataset.id;})); }; });
+      document.querySelectorAll('.trans-ent').forEach(function(b){ b.onclick = function(){
+        var item = DB[b.dataset.kind].find(function(x){return x.id===b.dataset.id;}); if(!item) return;
+        var ctrs = visibleCenters(), hls = visibleHalaqat();
+        state.modal = '<h3 style="margin-top:0">نقل: '+esc(item.fullName||item.name)+'</h3><form id="trForm" style="display:grid;gap:10px">' +
+          '<select id="tr_ctr">'+ctrs.map(function(c){return '<option value="'+c.id+'" '+(item.centerId===c.id?'selected':'')+'>'+esc(c.name)+'</option>';}).join('')+'</select>' +
+          (b.dataset.kind==='students' ? '<select id="tr_hlq"><option value="">بدون حلقة</option>'+hls.map(function(h){return '<option value="'+h.id+'" '+(item.halqaId===h.id?'selected':'')+'>'+esc(h.name)+'</option>';}).join('')+'</select>' : '') +
+          '<div style="display:flex;gap:8px"><button class="btn-primary">تأكيد النقل</button><button type="button" class="btn-outline" id="cancelM">إلغاء</button></div></form>';
+        render();
+        document.getElementById('cancelM').onclick = function(){ state.modal=null; render(); };
+        document.getElementById('trForm').onsubmit = async function(ev){
+          ev.preventDefault();
+          var nc = document.getElementById('tr_ctr').value;
+          if (!guard(b.dataset.kind,'edit',nc)) return;
+          item.centerId = nc;
+          if (b.dataset.kind==='students') item.halqaId = document.getElementById('tr_hlq').value || null;
+          addAudit('TRANSFER', b.dataset.kind, item.id, item.fullName||item.name);
+          await saveDB(); state.modal=null; notifyUser('ok','تم النقل مع الحفاظ على السجل التاريخي');
+        };
+      }; });
+      document.querySelectorAll('.toggle-ent').forEach(function(b){ b.onclick = async function(){
+        var r = DB[b.dataset.kind].find(function(x){return x.id===b.dataset.id;});
+        if (!guard(b.dataset.kind,'edit',b.dataset.kind==='centers'?r.id:r.centerId)) return;
+        r.status = r.status==='suspended'?(b.dataset.kind==='students'?'continuing':'active'):'suspended';
+        addAudit('TOGGLE_STATUS', b.dataset.kind, r.id, r.status); await saveDB(); render();
+      }; });
+      document.querySelectorAll('.arch-ent, .del-ent').forEach(function(b){ b.onclick = async function(){
+        var isDel = b.classList.contains('del-ent'), r = DB[b.dataset.kind].find(function(x){return x.id===b.dataset.id;});
+        if (!guard(b.dataset.kind, isDel?'delete':'archive', b.dataset.kind==='centers'?r.id:r.centerId)) return;
+        if (isDel && !confirm('نقل إلى سلة المحذوفات؟')) return;
+        if (isDel) r.deletedAt = new Date().toISOString(); else r.status = 'archived';
+        DB.archive.unshift({ id: uid(), entityType: b.dataset.kind, entityId: r.id, title: r.name||r.fullName, actionKind: isDel?'soft_deleted':'archived', actedAt: new Date().toISOString() });
+        addAudit(isDel?'DELETE':'ARCHIVE', b.dataset.kind, r.id, r.name||r.fullName); await saveDB(); render();
+      }; });
+
+      var maf = document.getElementById('mgrAddForm');
+      if (maf) maf.onsubmit = async function(e){
+        e.preventDefault();
+        if (!state.user.isSuperAdmin && !can('managers','create') && !can('users','manage_accounts')) return notifyUser('err','غير مصرح');
+        var mgrRole = DB.roles.find(function(r){ return r.code==='center_manager'; });
+        var un = document.getElementById('m_user').value.trim(), pw = document.getElementById('m_pass').value, cid = document.getElementById('m_ctr').value;
+        if (DB.users.some(function(u){return u.username.toLowerCase()===un.toLowerCase();})) return notifyUser('err','اسم المستخدم موجود مسبقاً');
+        var salt = uid(), mid = uid(), fn = document.getElementById('m_name').value.trim();
+        DB.users.unshift({ id:mid, username:un, fullName:fn, roleId:mgrRole.id, isSuperAdmin:false, status:'active', salt:salt, passHash:await hashPassword(pw,salt), mustChangePassword:true, centerIds:cid?[cid]:[], halqaIds:[], customPerms:null, deletedAt:null, createdAt:new Date().toISOString() });
+        if (cid) { var ctr = DB.centers.find(function(c){return c.id===cid;}); if (ctr) ctr.managerName = fn; }
+        addAudit('CREATE_CENTER_MANAGER','user',mid,fn); await saveDB(); notifyUser('ok','تم إنشاء حساب مدير المركز بنجاح');
+      };
+
+      document.querySelectorAll('.mgr-reassign').forEach(function(b){ b.onclick = function(){
+        var m = DB.users.find(function(x){return x.id===b.dataset.id;}); if(!m) return;
+        var ctrs = DB.centers.filter(function(c){return !c.deletedAt;});
+        state.modal = '<h3 style="margin-top:0">تعيين/نقل مركز للمدير: '+esc(m.fullName)+'</h3><form id="mrForm" style="display:grid;gap:10px">' +
+          '<select id="mr_ctr"><option value="">بدون مركز محدد</option>'+ctrs.map(function(c){return '<option value="'+c.id+'" '+(m.centerIds.indexOf(c.id)>=0?'selected':'')+'>'+esc(c.name)+'</option>';}).join('')+'</select>' +
+          '<div style="display:flex;gap:8px"><button class="btn-primary">حفظ</button><button type="button" class="btn-outline" id="cancelM">إلغاء</button></div></form>';
+        render();
+        document.getElementById('cancelM').onclick = function(){ state.modal=null; render(); };
+        document.getElementById('mrForm').onsubmit = async function(ev){
+          ev.preventDefault(); if (!state.user.isSuperAdmin && !can('managers','edit')) return;
+          var nc = document.getElementById('mr_ctr').value;
+          m.centerIds = nc ? [nc] : [];
+          if (nc) { var c = DB.centers.find(function(x){return x.id===nc;}); if (c) c.managerName = m.fullName; }
+          addAudit('REASSIGN_MANAGER','user',m.id,m.fullName); await saveDB(); state.modal=null; notifyUser('ok','تم تحديث تكليف مدير المركز');
+        };
+      }; });
+
+      document.querySelectorAll('.mgr-del').forEach(function(b){ b.onclick = async function(){
+        var m = DB.users.find(function(x){return x.id===b.dataset.id;}); if(!m || m.isSuperAdmin) return;
+        if (!state.user.isSuperAdmin && !can('managers','delete')) return notifyUser('err','لا تملك صلاحية حذف مدير المركز');
+        if (!confirm('حذف مدير المركز «'+m.fullName+'»؟ ستبقى بيانات المركز والطلاب والمعلمين محفوظة.')) return;
+        m.deletedAt = new Date().toISOString(); m.status = 'deleted';
+        DB.centers.forEach(function(c){ if (c.managerName === m.fullName) c.managerName = 'غير معيّن'; });
+        DB.archive.unshift({ id:uid(), entityType:'users', entityId:m.id, title:'مدير مركز: '+m.fullName, actionKind:'soft_deleted', actedAt:new Date().toISOString() });
+        addAudit('DELETE_CENTER_MANAGER','user',m.id,m.fullName); await saveDB(); notifyUser('ok','تم حذف مدير المركز مع الحفاظ على بيانات المركز');
+      }; });
+
+      var af = document.getElementById('acadForm');
+      if (af) af.onsubmit = async function(e) {
+        e.preventDefault();
+        var k = state.tab, d = new Date().toISOString().slice(0,10), n = document.getElementById('ac_notes').value;
+        if (k==='hifz') {
+          var stu = DB.students.find(function(s){return s.id===document.getElementById('ac_stu').value;});
+          if (!stu || !guard('hifz','create',stu.centerId,stu.halqaId)) return;
+          var recDate = document.getElementById('ac_date').value || d;
+          var useNew = document.getElementById('chk_new').checked;
+          var useRev = document.getElementById('chk_rev').checked;
+          var useFix = document.getElementById('chk_fix').checked;
+          if (!useNew && !useRev && !useFix) return notifyUser('err', 'يرجى تحديد بند واحد على الأقل (حفظ جديد / مراجعة / تثبيت)');
+
+          var parts = [], types = [], grades = [], totalPages = 0;
+
+          if (useNew) {
+            var ns1=+document.getElementById('n_s1').value, na1=+document.getElementById('n_a1').value, ns2=+document.getElementById('n_s2').value, na2=+document.getElementById('n_a2').value;
+            var cNew = calcReverseMushaf(ns1, na1, ns2, na2);
+            if (!cNew.valid) return notifyUser('err', 'خطأ في الحفظ الجديد: ' + cNew.error);
+            var gNew = document.getElementById('n_grade').value;
+            types.push('حفظ جديد');
+            grades.push('الحفظ: ' + gNew);
+            totalPages += cNew.inclusivePages;
+            parts.push('📖 الحفظ: ' + SURAHS_AR[ns1] + '(' + na1 + ') ← ' + SURAHS_AR[ns2] + '(' + na2 + ') [' + cNew.inclusivePages + ' ص • ' + gNew + ']');
+          }
+          if (useRev) {
+            var rs1=+document.getElementById('r_s1').value, ra1=+document.getElementById('r_a1').value, rs2=+document.getElementById('r_s2').value, ra2=+document.getElementById('r_a2').value;
+            var cRev = calcReverseMushaf(rs1, ra1, rs2, ra2);
+            if (!cRev.valid) return notifyUser('err', 'خطأ في المراجعة: ' + cRev.error);
+            var gRev = document.getElementById('r_grade').value;
+            types.push('مراجعة');
+            grades.push('المراجعة: ' + gRev);
+            totalPages += cRev.inclusivePages;
+            parts.push('🔄 المراجعة: ' + SURAHS_AR[rs1] + '(' + ra1 + ') ← ' + SURAHS_AR[rs2] + '(' + ra2 + ') [' + cRev.inclusivePages + ' ص • ' + gRev + ']');
+          }
+          if (useFix) {
+            var fs1=+document.getElementById('f_s1').value, fa1=+document.getElementById('f_a1').value, fs2=+document.getElementById('f_s2').value, fa2=+document.getElementById('f_a2').value;
+            var cFix = calcReverseMushaf(fs1, fa1, fs2, fa2);
+            if (!cFix.valid) return notifyUser('err', 'خطأ في التثبيت: ' + cFix.error);
+            var gFix = document.getElementById('f_grade').value;
+            types.push('تثبيت');
+            grades.push('التثبيت: ' + gFix);
+            totalPages += cFix.inclusivePages;
+            parts.push('📌 التثبيت: ' + SURAHS_AR[fs1] + '(' + fa1 + ') ← ' + SURAHS_AR[fs2] + '(' + fa2 + ') [' + cFix.inclusivePages + ' ص • ' + gFix + ']');
+          }
+
+          var fullSummary = parts.join(' | ') + (n ? ' — ملاحظة: ' + n : '');
+          DB.memorization.unshift({
+            id: uid(), date: recDate, studentId: stu.id, studentName: stu.fullName, centerId: stu.centerId,
+            recordType: types.join(' + '), pages: totalPages, grade: grades.join(' | '),
+            summary: fullSummary, notes: n
+          });
+          addAudit('RECORD_HIFZ_SESSION', 'memorization', stu.id, stu.fullName + ' (' + types.join('+') + ')');
+        } else if (k==='exams') {
+          var stu2 = DB.students.find(function(s){return s.id===document.getElementById('ac_stu').value;});
+          if (!stu2 || !guard('exams','create',stu2.centerId)) return;
+          var sc = +document.getElementById('ex_score').value;
+          DB.exams.unshift({ id:uid(), date:d, studentId:stu2.id, studentName:stu2.fullName, centerId:stu2.centerId, examType:document.getElementById('ex_type').value, summary:document.getElementById('ex_scope').value, score:sc, finalResult:sc>=90?'ممتاز':'مجتاز', notes:n });
+        } else if (k==='visits') {
+          var hl = DB.halaqat.find(function(h){return h.id===document.getElementById('vs_halqa').value;});
+          if (!hl || !guard('visits','create',hl.centerId)) return;
+          DB.visits.unshift({ id:uid(), date:d, centerId:hl.centerId, halqaName:hl.name, recommendations:document.getElementById('vs_rec').value, recommendationStatus:'pending', notes:n });
+        } else {
+          var tk = document.getElementById('at_kind').value, obj = (tk==='student'?DB.students:DB.teachers).find(function(x){return x.id===document.getElementById('at_target').value;});
+          if (!obj || !guard('attendance','create',obj.centerId)) return;
+          DB.attendance.unshift({ id:uid(), date:d, centerId:obj.centerId, targetName:obj.fullName, status:document.getElementById('at_stat').value, notes:n });
+        }
+        await saveDB(); notifyUser('ok', 'تم حفظ السجل بنجاح وإضافته للتقرير');
+      };
+
+      var tkf = document.getElementById('taskForm');
+      if (tkf) tkf.onsubmit = async function(e){
+        e.preventDefault(); if (!guard('tasks','create')) return;
+        DB.tasks.unshift({ id:uid(), title:document.getElementById('tk_title').value, centerId:document.getElementById('tk_ctr').value||null, due:document.getElementById('tk_due').value, status:'open' });
+        addAudit('CREATE_TASK','task','',document.getElementById('tk_title').value); await saveDB(); notifyUser('ok','تمت إضافة المهمة');
+      };
+      document.querySelectorAll('.tk-toggle').forEach(function(b){ b.onclick = async function(){
+        var t = DB.tasks.find(function(x){return x.id===b.dataset.id;}); if(!t) return;
+        t.status = t.status==='completed'?'open':'completed'; await saveDB(); render();
+      }; });
+      var achf = document.getElementById('achForm');
+      if (achf) achf.onsubmit = async function(e){
+        e.preventDefault(); if (!guard('tasks','create')) return;
+        var stu = DB.students.find(function(s){return s.id===document.getElementById('ach_stu').value;}); if(!stu) return;
+        DB.achievements.unshift({ id:uid(), studentId:stu.id, studentName:stu.fullName, centerId:stu.centerId, title:document.getElementById('ach_title').value, date:new Date().toISOString().slice(0,10) });
+        addAudit('CREATE_ACHIEVEMENT','achievement',stu.id,stu.fullName); await saveDB(); notifyUser('ok','تم تسجيل الإنجاز القرآني');
+      };
+
+      var anf = document.getElementById('annForm');
+      if (anf) anf.onsubmit = async function(e){
+        e.preventDefault();
+        if (!state.user.isSuperAdmin && !can('announcements','create')) return notifyUser('err','غير مصرح');
+        DB.announcements.unshift({
+          id: uid(), title: document.getElementById('an_title').value.trim(),
+          centerId: document.getElementById('an_ctr').value || null,
+          body: document.getElementById('an_body').value.trim(),
+          author: state.user.fullName, date: new Date().toISOString().slice(0,10)
+        });
+        addAudit('CREATE_ANNOUNCEMENT','announcement','',document.getElementById('an_title').value);
+        await saveDB(); notifyUser('ok','تم نشر التعميم بنجاح');
+      };
+      document.querySelectorAll('.an-del').forEach(function(b){ b.onclick = async function(){
+        DB.announcements = DB.announcements.filter(function(x){ return x.id !== b.dataset.id; });
+        await saveDB(); render();
+      }; });
+
+      ['c_s1','c_a1','c_s2','c_a2'].forEach(function(id){ var el=document.getElementById(id); if(el) el.onchange=function(e){state.calc[id.slice(2)]=+e.target.value;render();}; });
+      var bct = document.getElementById('btnCalcTest'); if (bct) bct.onclick = function(){ state.calc={s1:41,a1:12,s2:39,a2:30}; render(); };
+
+      var rt = document.getElementById('rep_type'); if (rt) rt.onchange = function(e){ state.reportType=e.target.value; render(); };
+      var rc = document.getElementById('rep_center'); if (rc) rc.onchange = function(e){ state.reportCenter=e.target.value; render(); };
+      var rbw = document.getElementById('rep_bw'); if (rbw) rbw.onchange = function(e){ state.printBW=e.target.checked; render(); };
+      var bp = document.getElementById('btnPrint'); if (bp) bp.onclick = function(){ window.print(); };
+      var be = document.getElementById('btnExcel'); if (be) be.onclick = function(){
+        var tbl = document.querySelector('#printSheet table');
+        var hdr = Array.from(tbl.querySelectorAll('thead th')).map(function(t){return t.innerText;});
+        var rws = Array.from(tbl.querySelectorAll('tbody tr')).map(function(tr){return Array.from(tr.querySelectorAll('td')).map(function(td){return '"'+td.innerText.replace(/"/g,'""')+'"';}).join(',');});
+        var blob = new Blob(['\uFEFF'+hdr.join(',')+'\n'+rws.join('\n')], {type:'text/csv;charset=utf-8;'});
+        var a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='report.csv'; a.click();
+      };
+
+      var ucf = document.getElementById('uCreateForm');
+      if (ucf) ucf.onsubmit = async function(e) {
+        e.preventDefault(); if (!guard('users','manage_accounts')) return;
+        var un = document.getElementById('uc_uname').value.trim(), pw = document.getElementById('uc_pass').value, salt = uid();
+        if (DB.users.some(function(u){return u.username.toLowerCase()===un.toLowerCase();})) return notifyUser('err','اسم المستخدم مكرر');
+        DB.users.unshift({ id:uid(), username:un, fullName:document.getElementById('uc_name').value, roleId:document.getElementById('uc_role').value, isSuperAdmin:false, status:'active', salt:salt, passHash:await hashPassword(pw,salt), mustChangePassword:true, centerIds:document.getElementById('uc_ctr').value?[document.getElementById('uc_ctr').value]:[], halqaIds:[], customPerms:null, deletedAt:null });
+        await saveDB(); notifyUser('ok','تم إنشاء الحساب بنجاح');
+      };
+
+      document.querySelectorAll('.u-reset').forEach(function(b){ b.onclick = async function(){
+        var u = DB.users.find(function(x){return x.id===b.dataset.id;});
+        if (u && u.isSuperAdmin && !state.user.isSuperAdmin) return notifyUser('err','لا يجوز تعديل حساب مدير المشروع العام');
+        var np = prompt('كلمة المرور الجديدة (8+ أحرف):');
+        if (np && np.length>=8) { u.salt=uid(); u.passHash=await hashPassword(np,u.salt); u.mustChangePassword=u.isSuperAdmin?false:true; addAudit('RESET_PASSWORD','user',u.id,u.username); await saveDB(); notifyUser('ok','تم تغيير كلمة المرور'); }
+      }; });
+      document.querySelectorAll('.u-stat').forEach(function(b){ b.onclick = async function(){
+        var u=DB.users.find(function(x){return x.id===b.dataset.id;}); if(!u || u.isSuperAdmin) return;
+        u.status=u.status==='active'?'suspended':'active'; addAudit('USER_STATUS','user',u.id,u.status); await saveDB(); render();
+      }; });
+      document.querySelectorAll('.u-del').forEach(function(b){ b.onclick = async function(){
+        var u=DB.users.find(function(x){return x.id===b.dataset.id;}); if(!u || u.isSuperAdmin) return;
+        if (!state.user.isSuperAdmin && !can('users','delete')) return notifyUser('err','غير مصرح بالحذف');
+        if (!confirm('نقل الحساب «'+u.fullName+'» إلى سلة المحذوفات؟')) return;
+        u.deletedAt = new Date().toISOString(); u.status = 'deleted';
+        DB.archive.unshift({ id:uid(), entityType:'users', entityId:u.id, title:u.fullName, actionKind:'soft_deleted', actedAt:new Date().toISOString() });
+        addAudit('DELETE_USER','user',u.id,u.username); await saveDB(); render();
+      }; });
+      document.querySelectorAll('.u-perms').forEach(function(b){ b.onclick = function(){ state.permTargetId=b.dataset.id; state.tab='permissions'; persistSession(state.user); render(); }; });
+      var pt = document.getElementById('p_target'); if (pt) pt.onchange = function(e){ state.permTargetId=e.target.value; render(); };
+      var ps = document.getElementById('p_save'); if (ps) ps.onclick = async function(){
+        var u = DB.users.find(function(x){return x.id===state.permTargetId;}); if(!u || u.isSuperAdmin) return;
+        var np = {}; document.querySelectorAll('.p-chk').forEach(function(c){ if(c.checked) np[c.dataset.key]=true; });
+        u.customPerms = np; addAudit('UPDATE_PERMS','user',u.id,u.username); await saveDB(); notifyUser('ok','تم حفظ الصلاحيات');
+      };
+      var pga = document.getElementById('p_grant_all'); if (pga) pga.onclick = async function(){
+        var u = DB.users.find(function(x){return x.id===state.permTargetId;}); if(!u || u.isSuperAdmin) return;
+        var all = {}; ALL_PERM_KEYS.forEach(function(k){ all[k]=true; });
+        u.customPerms = all; addAudit('GRANT_ALL_PERMS','user',u.id,u.username); await saveDB(); notifyUser('ok','تم منح جميع الصلاحيات للمستخدم');
+      };
+      var pr = document.getElementById('p_reset'); if (pr) pr.onclick = async function(){ var u=DB.users.find(function(x){return x.id===state.permTargetId;}); if(u&&!u.isSuperAdmin){u.customPerms=null;await saveDB();notifyUser('ok','تمت الاستعادة');} };
+      var prv = document.getElementById('p_revoke'); if (prv) prv.onclick = async function(){ var u=DB.users.find(function(x){return x.id===state.permTargetId;}); if(u&&!u.isSuperAdmin){u.customPerms={};await saveDB();notifyUser('ok','تم إيقاف الصلاحيات');} };
+
+      document.querySelectorAll('.arch-restore').forEach(function(b){ b.onclick = async function(){
+        var a = DB.archive.find(function(x){return x.id===b.dataset.id;}), item = DB[a.entityType] && DB[a.entityType].find(function(x){return x.id===a.entityId;});
+        if (item) { item.deletedAt=null; item.status=a.entityType==='students'?'continuing':'active'; } a.restoredAt=new Date().toISOString(); addAudit('RESTORE_ARCHIVE',a.entityType,a.entityId,a.title); await saveDB(); notifyUser('ok','تمت الاستعادة');
+      }; });
+      document.querySelectorAll('.arch-perm').forEach(function(b){ b.onclick = async function(){
+        if (!state.user.isSuperAdmin) return notifyUser('err','الحذف النهائي متاح لمدير المشروع العام فقط');
+        var a = DB.archive.find(function(x){return x.id===b.dataset.id;}); if(!a) return;
+        if (!confirm('حذف «'+a.title+'» نهائياً ولا يمكن التراجع؟')) return;
+        if (DB[a.entityType]) DB[a.entityType] = DB[a.entityType].filter(function(x){ return x.id !== a.entityId; });
+        a.permanentlyDeletedAt = new Date().toISOString();
+        addAudit('PERMANENT_DELETE',a.entityType,a.entityId,a.title); await saveDB(); notifyUser('ok','تم الحذف النهائي');
+      }; });
+
+      var bf = document.getElementById('bkp_full'); if (bf) bf.onclick = async function(){
+        var csum = await sha256(JSON.stringify(DB));
+        var blob = new Blob([JSON.stringify({version:'3.5', checksum:csum, payload:DB}, null, 2)], {type:'application/json'});
+        var a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='rafiq_v3_backup.json'; a.click();
+      };
+      var brf = document.getElementById('bkp_restore_file'); if (brf) brf.onchange = async function(e){
+        var f = e.target.files[0]; if (!f) return;
+        var env = JSON.parse(await f.text());
+        if ((await sha256(JSON.stringify(env.payload))) !== env.checksum) return notifyUser('err','ملف النسخة تالف!');
+        DB = env.payload; await saveDB(true); notifyUser('ok','تمت الاستعادة بنجاح');
+      };
+
+      var clf = document.getElementById('cloudForm');
+      if (clf) clf.onsubmit = async function(e){
+        e.preventDefault(); if (!state.user.isSuperAdmin) return;
+        DB.cloudConfig = {
+          url: document.getElementById('cl_url').value.trim(),
+          anonKey: document.getElementById('cl_key').value.trim(),
+          table: document.getElementById('cl_tbl').value.trim() || 'rafiq_state',
+          docId: (DB.cloudConfig && DB.cloudConfig.docId) || 'main_v3',
+          enabled: document.getElementById('cl_en').checked,
+          autoSync: true
+        };
+        addAudit('UPDATE_CLOUD_CONFIG','system','cloud','تحديث إعدادات قاعدة البيانات السحابية');
+        await saveDB(true); notifyUser('ok','تم حفظ إعدادات الربط السحابي');
+      };
+      var clPush = document.getElementById('cl_push');
+      if (clPush) clPush.onclick = async function(){ var r = await syncCloudIfConfigured('push'); notifyUser(r.ok ? 'ok' : 'err', r.msg); };
+      var clPull = document.getElementById('cl_pull');
+      if (clPull) clPull.onclick = async function(){
+        var r = await syncCloudIfConfigured('pull');
+        if (r.ok) { state.user = DB.users.find(function(u){ return state.user && u.id === state.user.id && !u.deletedAt; }) || null; persistSession(state.user); }
+        notifyUser(r.ok ? 'ok' : 'err', r.msg);
+      };
+
+      var saf = document.getElementById('selfAccountForm');
+      if (saf) saf.onsubmit = async function(e){
+        e.preventDefault();
+        var fn = document.getElementById('sa_fullname').value.trim();
+        var un = document.getElementById('sa_username').value.trim();
+        var oldPw = document.getElementById('sa_oldpw').value;
+        var np1 = document.getElementById('sa_newpw1').value;
+        var np2 = document.getElementById('sa_newpw2').value;
+        if (un.length < 3) return notifyUser('err','اسم المستخدم يجب أن يكون 3 أحرف على الأقل');
+        if (DB.users.some(function(u){ return u.id !== state.user.id && !u.deletedAt && u.username.toLowerCase() === un.toLowerCase(); })) {
+          return notifyUser('err','اسم المستخدم مستخدم لحساب آخر');
+        }
+        if (np1 || np2) {
+          if (!oldPw) return notifyUser('err','أدخل كلمة المرور الحالية لتأكيد تغيير كلمة المرور');
+          var oldHash = await hashPassword(oldPw, state.user.salt);
+          if (oldHash !== state.user.passHash) return notifyUser('err','كلمة المرور الحالية غير صحيحة');
+          if (np1.length < 8) return notifyUser('err','كلمة المرور الجديدة يجب أن لا تقل عن 8 أحرف');
+          if (np1 !== np2) return notifyUser('err','كلمتا المرور الجديدتان غير متطابقتين');
+          state.user.salt = uid();
+          state.user.passHash = await hashPassword(np1, state.user.salt);
+        }
+        state.user.fullName = fn;
+        state.user.username = un;
+        persistSession(state.user);
+        addAudit('SELF_ACCOUNT_UPDATED','user',state.user.id,un);
+        await saveDB();
+        notifyUser('ok','تم تحديث بيانات حسابك وكلمة المرور بنجاح');
+      };
+
+      var uip = document.getElementById('uiPrefsForm');
+      if (uip) uip.onsubmit = async function(e){
+        e.preventDefault();
+        if (!DB.appSettings) DB.appSettings = {};
+        if (state.user.isSuperAdmin) {
+          var orgEl = document.getElementById('set_org');
+          if (orgEl) DB.appSettings.orgName = orgEl.value.trim() || 'منظومة رفيق الحافظ القرآنية';
+          var mEl = document.getElementById('set_maint');
+          var mmEl = document.getElementById('set_maint_msg');
+          if (mEl) DB.appSettings.maintenanceMode = mEl.checked;
+          if (mmEl) DB.appSettings.maintenanceMsg = mmEl.value.trim();
+        }
+        DB.appSettings.themePalette = document.getElementById('set_theme').value;
+        DB.appSettings.fontScale = parseFloat(document.getElementById('set_font').value) || 1;
+        applyAppearance();
+        addAudit('UPDATE_APP_SETTINGS','settings','ui','تحديث إعدادات الواجهة والنظام');
+        await saveDB();
+        notifyUser('ok','تم حفظ الإعدادات وتطبيقها');
+      };
+
+      var inpLogo = document.getElementById('inp_header_logo');
+      if (inpLogo) inpLogo.onchange = async function(e){
+        var f = e.target.files[0]; if (!f) return;
+        var dataUrl = await compressImageFile(f, 320, 0.85);
+        DB.appSettings.headerLogo = dataUrl;
+        DB.appSettings.galleryImages.unshift({ id: uid(), data: dataUrl, addedAt: new Date().toISOString() });
+        addAudit('UPDATE_HEADER_LOGO','settings','logo','تحديث شعار ترويسة التطبيق');
+        await saveDB(); notifyUser('ok','تم تحديث صورة شعار ترويسة التطبيق بنجاح');
+      };
+      var clrLogo = document.getElementById('clr_header_logo');
+      if (clrLogo) clrLogo.onclick = async function(){
+        DB.appSettings.headerLogo = '';
+        await saveDB(); notifyUser('ok','تمت إزالة شعار الترويسة المخصص');
+      };
+
+      var inpHero = document.getElementById('inp_hero_img');
+      if (inpHero) inpHero.onchange = async function(e){
+        var f = e.target.files[0]; if (!f) return;
+        var dataUrl = await compressImageFile(f, 1100, 0.82);
+        DB.appSettings.heroBannerImage = dataUrl;
+        DB.appSettings.galleryImages.unshift({ id: uid(), data: dataUrl, addedAt: new Date().toISOString() });
+        addAudit('UPDATE_HERO_IMAGE','settings','hero','تحديث صورة غلاف الترويسة');
+        await saveDB(); notifyUser('ok','تم تحديث صورة غلاف الترويسة بنجاح');
+      };
+      var clrHero = document.getElementById('clr_hero_img');
+      if (clrHero) clrHero.onclick = async function(){
+        DB.appSettings.heroBannerImage = '';
+        await saveDB(); notifyUser('ok','تمت إزالة صورة الغلاف');
+      };
+
+      var inpGal = document.getElementById('inp_gallery_imgs');
+      if (inpGal) inpGal.onchange = async function(e){
+        var files = Array.from(e.target.files || []); if (!files.length) return;
+        for (var i = 0; i < files.length; i++) {
+          var d = await compressImageFile(files[i], 900, 0.8);
+          DB.appSettings.galleryImages.unshift({ id: uid(), data: d, addedAt: new Date().toISOString() });
+        }
+        addAudit('ADD_GALLERY_IMAGES','settings','gallery','إضافة ' + files.length + ' صورة');
+        await saveDB(); notifyUser('ok','تمت إضافة (' + files.length + ') صورة إلى معرض التطبيق');
+      };
+      document.querySelectorAll('.gal-set-logo').forEach(function(b){ b.onclick = async function(){
+        var g = DB.appSettings.galleryImages.find(function(x){return x.id===b.dataset.id;}); if(!g) return;
+        DB.appSettings.headerLogo = g.data; await saveDB(); notifyUser('ok','تم تعيين الصورة كشعار لترويسة التطبيق');
+      }; });
+      document.querySelectorAll('.gal-set-hero').forEach(function(b){ b.onclick = async function(){
+        var g = DB.appSettings.galleryImages.find(function(x){return x.id===b.dataset.id;}); if(!g) return;
+        DB.appSettings.heroBannerImage = g.data; await saveDB(); notifyUser('ok','تم تعيين الصورة كغلاف لترويسة لوحة التحكم');
+      }; });
+      document.querySelectorAll('.gal-del').forEach(function(b){ b.onclick = async function(){
+        DB.appSettings.galleryImages = DB.appSettings.galleryImages.filter(function(x){return x.id!==b.dataset.id;});
+        await saveDB(); render();
+      }; });
+
+      var dtf = document.getElementById('devTicketForm');
+      if (dtf) dtf.onsubmit = async function(e){
+        e.preventDefault();
+        DB.devTickets.unshift({
+          id: uid(), type: document.getElementById('dt_type').value,
+          title: document.getElementById('dt_title').value.trim(),
+          desc: document.getElementById('dt_desc').value.trim(),
+          status: 'open', by: state.user.fullName, date: new Date().toISOString().slice(0,10)
+        });
+        addAudit('ADD_DEV_TICKET','dev_tools','',document.getElementById('dt_title').value);
+        await saveDB(); notifyUser('ok','تم تسجيل البلاغ / المقترح التطويري');
+      };
+      document.querySelectorAll('.dt-toggle').forEach(function(b){ b.onclick = async function(){
+        var t = DB.devTickets.find(function(x){return x.id===b.dataset.id;}); if(!t) return;
+        t.status = t.status === 'resolved' ? 'open' : 'resolved';
+        await saveDB(); render();
+      }; });
+      document.querySelectorAll('.dt-del').forEach(function(b){ b.onclick = async function(){
+        DB.devTickets = DB.devTickets.filter(function(x){return x.id!==b.dataset.id;});
+        await saveDB(); render();
+      }; });
+
+      var devRep = document.getElementById('dev_repair');
+      if (devRep) devRep.onclick = async function(){
+        if (!state.user.isSuperAdmin) return;
+        var fixed = 0;
+        ['centers','halaqat','teachers','students','memorization','exams','visits','attendance','tasks','achievements','announcements','devTickets'].forEach(function(k){
+          if (!Array.isArray(DB[k])) { DB[k] = []; fixed++; }
+        });
+        DB.halaqat.forEach(function(h){ if (h.teacherId && !DB.teachers.some(function(t){return t.id===h.teacherId && !t.deletedAt;})) { h.teacherId = null; fixed++; } });
+        DB.students.forEach(function(s){ if (s.halqaId && !DB.halaqat.some(function(h){return h.id===s.halqaId && !h.deletedAt;})) { s.halqaId = null; fixed++; } });
+        addAudit('DB_REPAIR','dev_tools','repair','إصلاح تلقائي: ' + fixed);
+        await saveDB();
+        notifyUser('ok', 'تم فحص قاعدة البيانات وإصلاح (' + fixed + ') ارتباطات بنجاح');
+      };
+      var devQur = document.getElementById('dev_quran');
+      if (devQur) devQur.onclick = async function(){
+        hafsLists = null;
+        var ok = await ensureQuranMeta();
+        notifyUser(ok ? 'ok' : 'err', ok ? 'تم تحديث بيانات المصحف (604 صفحات) وحفظها محلياً بنجاح' : 'تعذر الاتصال لجلب بيانات المصحف');
+      };
+      var devCch = document.getElementById('dev_cache');
+      if (devCch) devCch.onclick = async function(){
+        if ('caches' in window) {
+          var keys = await caches.keys();
+          await Promise.all(keys.map(function(k){ return caches.delete(k); }));
+        }
+        notifyUser('ok', 'تم مسح الكاش القديم؛ أعد تحميل الصفحة لتحديث الملفات');
+      };
+      var devTrim = document.getElementById('dev_trim_logs');
+      if (devTrim) devTrim.onclick = async function(){
+        DB.auditLogs = DB.auditLogs.slice(0, 100);
+        await saveDB();
+        notifyUser('ok', 'تم ضغط سجل العمليات والإبقاء على أحدث 100 سجل');
+      };
+    }
+
+    initDB().then(function() { render(); ensureQuranMeta(); }).catch(function(err) {
+      appEl.innerHTML = '<div style="margin:20px;padding:16px;background:#FEE2E2;color:#991B1B;border-radius:10px">تعذر التشغيل: ' + err + '</div>';
+    });
+  </script>
+</body>
+</html>
